@@ -4,8 +4,8 @@
   "version": "0.5.9.1",
   "type": "module",
   "scripts": {
-    "copy-pdfjs": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
-    "postinstall": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
+    "copy-pdfjs": "bun scripts/copy-pdfjs-assets.ts",
+    "postinstall": "bun scripts/copy-pdfjs-assets.ts",
     "dev": "vite",
     "build": "vite build",
     "lint": "biome check .",
@@ -48,7 +48,7 @@
     "react-grab": "0.2.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vite": "8.4.4",
+    "vite": "npm:rolldown-vite@latest",
     "vite-plugin-pwa": "2.0.0"
   }
 }

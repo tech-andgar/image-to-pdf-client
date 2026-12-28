@@ -257,17 +257,7 @@ export default defineConfig({
         },
       },
     },
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info', 'console.debug'],
-      },
-      mangle: {
-        safari10: true,
-      },
-    },
+    minify: true,
     chunkSizeWarningLimit: 1000,
     sourcemap: false, // Disable sourcemaps for better minification
   },
