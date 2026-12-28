@@ -1,0 +1,13 @@
+[install]
+# mirror pnpm minimumReleaseAge: 10080 minutes = 604800 seconds
+minimumReleaseAge = 604800
+minimumReleaseAgeExcludes = [
+  "@playwright/test",
+  "playwright-core",
+  "@biomejs/biome",
+  "@biomejs/*",
+  "@rolldown/*",
+  "terser",
+  "postcss",
+  "globals"
+]

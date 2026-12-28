@@ -51,42 +51,34 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Setup pnpm
+      - name: Setup Bun
         if: needs.check-changes.outputs.source-changed == 'true'
-        uses: pnpm/action-setup@v6
+        uses: oven-sh/setup-bun@v2
         with:
-          version: 12
-          run_install: false
+          bun-version: latest
 
-      - name: Get pnpm store directory
-        if: needs.check-changes.outputs.source-changed == 'true'
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - name: Setup pnpm cache
+      - name: Setup Bun cache
         if: needs.check-changes.outputs.source-changed == 'true'
         uses: actions/cache@v6
         with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.bun
+          key: ${{ runner.os }}-bun-store-${{ hashFiles('**/bun.lock') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+            ${{ runner.os }}-bun-store-
 
       - name: Install dependencies
         if: needs.check-changes.outputs.source-changed == 'true'
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Build application
         if: needs.check-changes.outputs.source-changed == 'true'
-        run: GITHUB_PAGES=true pnpm run build
+        run: GITHUB_PAGES=true bun run build
         env:
           VITE_GA_ID: ${{ secrets.VITE_GA_ID }}
 
       - name: Run linting
         if: needs.check-changes.outputs.source-changed == 'true'
-        run: pnpm run lint
+        run: bun run lint
 
       - name: Deploy to GitHub Pages
         if: github.ref == 'refs/heads/main' && needs.check-changes.outputs.source-changed == 'true'
@@ -110,14 +102,13 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          version: 12
-          run_install: false
+          bun-version: latest
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --config.minimumReleaseAge=0
+        run: bun install --frozen-lockfile
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
@@ -134,7 +125,7 @@ jobs:
           done
 
       - name: Run E2E smoke tests
-        run: pnpm test:e2e --reporter=list
+        run: bun run test:e2e --reporter=list
 
   release:
     name: Tag & GitHub Release
