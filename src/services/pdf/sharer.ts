@@ -62,7 +62,7 @@ export class PdfSharer {
     return new Promise((resolve) => {
       const reader = new FileReader();
       let done = false;
-      // eslint-disable-next-line prefer-const
+      // biome-ignore lint/style/useConst: reassigned inside finish() callback
       let timeoutId: ReturnType<typeof globalThis.setTimeout> | undefined;
 
       const finish = (result: boolean) => {

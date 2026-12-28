@@ -3,6 +3,7 @@
   "files": {
     "includes": [
       "src/**",
+      "e2e/**",
       "public/**",
       "scripts/**",
       "astro.config.ts",
