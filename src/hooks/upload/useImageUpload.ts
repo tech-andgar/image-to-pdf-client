@@ -1,4 +1,3 @@
-import { arrayMove } from '@dnd-kit/sortable';
 import { useCallback, useEffect, useState } from 'react';
 import { analytics } from '../../core/analytics';
 import { reevaluateDuplicates } from '../../lib/image/file-processing';
@@ -74,8 +73,10 @@ export function useImageUpload() {
   }, []);
 
   const reorderImages = useCallback((oldIndex: number, newIndex: number) => {
-    setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
-    userMetrics.trackImageReordered();
+    void import('@dnd-kit/sortable').then(({ arrayMove }) => {
+      setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
+      userMetrics.trackImageReordered();
+    });
   }, []);
 
   const clearAllImages = useCallback(() => {
