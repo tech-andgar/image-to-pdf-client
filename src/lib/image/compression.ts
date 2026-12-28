@@ -91,7 +91,6 @@ export async function compressImageFile(
     dimensions: { width, height },
   };
 }
-
 export async function compressImagesBatch(
   files: File[],
   options: CompressionOptions,

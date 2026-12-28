@@ -1,7 +1,12 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { useWorkflow, WorkflowProvider } from '../context/WorkflowContext';
-import { ImagePreviewModal } from './preview/ImagePreviewModal';
+
+const ImagePreviewModal = lazy(() =>
+  import('./preview/ImagePreviewModal').then((m) => ({
+    default: m.ImagePreviewModal,
+  })),
+);
 
 const CompressionControls = lazy(() =>
   import('./compression/CompressionControls').then((m) => ({
@@ -156,13 +161,15 @@ function ImageUploaderContent() {
         </Suspense>
       )}
 
-      <ImagePreviewModal
-        images={images}
-        currentIndex={previewModal.currentIndex}
-        isOpen={previewModal.isOpen}
-        onClose={closePreviewModal}
-        onImageSelect={setPreviewImage}
-      />
+      <Suspense fallback={null}>
+        <ImagePreviewModal
+          images={images}
+          currentIndex={previewModal.currentIndex}
+          isOpen={previewModal.isOpen}
+          onClose={closePreviewModal}
+          onImageSelect={setPreviewImage}
+        />
+      </Suspense>
     </div>
   );
 }

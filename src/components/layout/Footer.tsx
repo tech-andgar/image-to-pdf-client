@@ -1,6 +1,9 @@
 import { Cookie, ExternalLink, ShieldCheck } from 'lucide-react';
-import { useState } from 'react';
-import { PrivacyModal } from '../privacy/PrivacyModal';
+import { lazy, Suspense, useState } from 'react';
+
+const PrivacyModal = lazy(() =>
+  import('../privacy/PrivacyModal').then((m) => ({ default: m.PrivacyModal })),
+);
 
 export function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -43,7 +46,12 @@ export function Footer() {
           </div>
         </div>
       </footer>
-      <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      <Suspense fallback={null}>
+        <PrivacyModal
+          open={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+        />
+      </Suspense>
     </>
   );
 }
