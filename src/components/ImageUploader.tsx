@@ -1,9 +1,16 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 import { useWorkflow, WorkflowProvider } from '../context/WorkflowContext';
 import { CompressionControls } from './compression/CompressionControls';
 import { ExportSection } from './export/ExportSection';
-import { ImagePreviewGrid } from './preview/ImagePreviewGrid';
 import { ImagePreviewModal } from './preview/ImagePreviewModal';
+
+const ImagePreviewGrid = lazy(() =>
+  import('./preview/ImagePreviewGrid').then((m) => ({
+    default: m.ImagePreviewGrid,
+  })),
+);
+
 import { UploadArea } from './upload/UploadArea';
 
 function UploadErrorBanner() {
@@ -118,14 +125,16 @@ function ImageUploaderContent() {
       )}
 
       {hasImages && (
-        <ImagePreviewGrid
-          uploadedImages={images}
-          selectedIds={selectedIds}
-          onToggleSelect={toggle}
-          onRemoveImage={handleRemoveImage}
-          onReorderImages={reorderImages}
-          onPreviewImage={openPreviewModal}
-        />
+        <Suspense fallback={null}>
+          <ImagePreviewGrid
+            uploadedImages={images}
+            selectedIds={selectedIds}
+            onToggleSelect={toggle}
+            onRemoveImage={handleRemoveImage}
+            onReorderImages={reorderImages}
+            onPreviewImage={openPreviewModal}
+          />
+        </Suspense>
       )}
 
       {hasImages && <CompressionControls />}
