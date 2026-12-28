@@ -16,7 +16,7 @@ export class PdfDownloader {
       setTimeout(() => URL.revokeObjectURL(url), 100);
     } catch (error) {
       logger.error('Error downloading PDF', error);
-      throw new Error('Failed to download PDF');
+      throw new Error('Failed to download PDF', { cause: error });
     }
   }
 }

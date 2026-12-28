@@ -59,6 +59,7 @@ export class PdfGenerator {
       logger.error('Error generating PDF', error);
       throw new Error(
         error instanceof Error ? error.message : 'Failed to generate PDF',
+        { cause: error },
       );
     }
   }
