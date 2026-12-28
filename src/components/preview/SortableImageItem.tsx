@@ -1,6 +1,7 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { AlertCircle, Grip, Trash2 } from 'lucide-react';
+import { memo } from 'react';
 import { Button } from '@/components/ui/button';
 import type { ImageFile } from '../../types/image';
 
@@ -13,7 +14,7 @@ interface SortableImageItemProps {
   onPreviewImage: (imageIndex: number) => void;
 }
 
-export function SortableImageItem({
+export const SortableImageItem = memo(function SortableImageItem({
   image,
   index,
   isSelected,
@@ -141,4 +142,4 @@ export function SortableImageItem({
       )}
     </div>
   );
-}
+});

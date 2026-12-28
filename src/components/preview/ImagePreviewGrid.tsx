@@ -8,8 +8,12 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
+import { memo, useCallback } from 'react';
 import type { ImageFile } from '../../types/image';
 import { SortableImageItem } from './SortableImageItem';
+
+const POINTER_SENSOR_OPTIONS = { activationConstraint: { distance: 5 } };
+const TOUCH_SENSOR_OPTIONS = { activationConstraint: { delay: 150, tolerance: 8 } };
 
 interface ImagePreviewGridProps {
   readonly uploadedImages: ImageFile[];
@@ -20,7 +24,7 @@ interface ImagePreviewGridProps {
   readonly onPreviewImage: (imageIndex: number) => void;
 }
 
-export function ImagePreviewGrid({
+export const ImagePreviewGrid = memo(function ImagePreviewGrid({
   uploadedImages,
   selectedIds,
   onToggleSelect,
@@ -29,15 +33,11 @@ export function ImagePreviewGrid({
   onPreviewImage,
 }: ImagePreviewGridProps) {
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 150, tolerance: 8 },
-    }),
+    useSensor(PointerSensor, POINTER_SENSOR_OPTIONS),
+    useSensor(TouchSensor, TOUCH_SENSOR_OPTIONS),
   );
 
-  if (uploadedImages.length === 0) return null;
-
-  const handleDragEnd = (event: DragEndEvent) => {
+  const handleDragEnd = useCallback((event: DragEndEvent) => {
     const { active, over } = event;
     if (!over) return;
     const activeId = active.id as string;
@@ -49,7 +49,9 @@ export function ImagePreviewGrid({
         onReorderImages(oldIndex, newIndex);
       }
     }
-  };
+  }, [uploadedImages, onReorderImages]);
+
+  if (uploadedImages.length === 0) return null;
 
   return (
     <DndContext
@@ -77,4 +79,4 @@ export function ImagePreviewGrid({
       </SortableContext>
     </DndContext>
   );
-}
+});
