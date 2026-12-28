@@ -8,7 +8,7 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useRef } from 'react';
 import type { ImageFile } from '../../types/image';
 import { SortableImageItem } from './SortableImageItem';
 
@@ -56,14 +56,19 @@ export const ImagePreviewGrid = memo(function ImagePreviewGrid({
     [uploadedImages, onReorderImages],
   );
 
-  // Translate stable imageId → current index so SortableImageItem doesn't
-  // receive a position-dependent prop that changes on every removal.
+  // Keep a ref to the latest images array so handlePreviewById can read the
+  // current index without taking uploadedImages as a dependency — this keeps
+  // the callback identity stable across image removals, preserving memo()
+  // bailout on every surviving SortableImageItem.
+  const uploadedImagesRef = useRef(uploadedImages);
+  uploadedImagesRef.current = uploadedImages;
+
   const handlePreviewById = useCallback(
     (imageId: string) => {
-      const idx = uploadedImages.findIndex((img) => img.id === imageId);
+      const idx = uploadedImagesRef.current.findIndex((img) => img.id === imageId);
       if (idx !== -1) onPreviewImage(idx);
     },
-    [uploadedImages, onPreviewImage],
+    [onPreviewImage],
   );
 
   if (uploadedImages.length === 0) return null;
