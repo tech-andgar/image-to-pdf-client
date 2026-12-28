@@ -219,6 +219,9 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      checks: {
+        bundlerTimings: false,
+      },
       onwarn(warning, warn) {
         // mupdf imports node:fs / module for its Node.js path; it uses WASM in
         // the browser so these externalisations are harmless.
