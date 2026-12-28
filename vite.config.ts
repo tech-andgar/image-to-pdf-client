@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import react from '@vitejs/plugin-react';
+import preact from '@preact/preset-vite';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -77,7 +77,7 @@ export default defineConfig({
       process.env.GITHUB_PAGES ? '/image-to-pdf-client-public/' : '/',
     ),
     htmlAppMetaPlugin(),
-    react({ compiler: true }),
+    preact(),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: {
@@ -199,6 +199,10 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': '/src',
+      react: 'preact/compat',
+      'react-dom': 'preact/compat',
+      'react-dom/client': 'preact/compat/client',
+      'react/jsx-runtime': 'preact/jsx-runtime',
     },
   },
   optimizeDeps: {
