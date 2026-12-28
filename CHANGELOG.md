@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.6] - 2026-12-27
+
+### Performance
+
+- Deferred Google Analytics script load (`async` → `defer`) — removes 186 kB from cold start critical path
+- Lazy-loaded `ImagePreviewGrid` via `React.lazy` — dnd-kit chunk (53 kB) now skipped on cold start, loads only when first image is uploaded
+- mupdf chunk excluded from `vendor-libs` — wasm no longer downloaded at startup, only when opening encrypted PDFs
+- Added CacheFirst service worker rule for `.wasm` files — repeat visits serve wasm from SW cache instantly
+
+## [0.5.5] - 2026-12-27
+
+### Changed
+
+- Updated all dependencies to latest (pdfjs-dist 6.5, vite 8.4, react 19.3, vite-plugin-pwa 2.0, playwright 1.66, typescript 7.1, biome 2.6, and others)
+- Migrated `pnpm.overrides` from `package.json` to `pnpm-workspace.yaml` for pnpm v12 compatibility
+- Bumped GitHub Actions: `pnpm/action-setup` v4→v6, `softprops/action-gh-release` v2→v3, pnpm v10→v12
+- Migrated biome schema to v2.6.12
+
 ## [0.5.4] - 2026-08-08
 
 ### Changed
