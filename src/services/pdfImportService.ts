@@ -15,9 +15,8 @@ async function loadPdfjs(): Promise<typeof PdfjsLib> {
     (!ReadableStream.prototype[Symbol.asyncIterator] ||
       !ReadableStream.prototype.values)
   ) {
-    const { ReadableStream: PolyReadableStream } = await import(
-      'web-streams-polyfill'
-    );
+    const { ReadableStream: PolyReadableStream } =
+      await import('web-streams-polyfill');
     (globalThis as unknown as Record<string, unknown>).ReadableStream =
       PolyReadableStream;
   }

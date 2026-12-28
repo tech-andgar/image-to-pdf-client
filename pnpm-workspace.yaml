@@ -1,5 +1,5 @@
 overrides:
-  serialize-javascript: ">=7.0.5"
+  serialize-javascript: '>=7.0.5'
 allowBuilds:
   '0': esbuild
   '1': vite

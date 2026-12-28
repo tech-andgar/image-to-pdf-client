@@ -89,9 +89,8 @@ export class PdfGenerator {
     }
     let compressed = presetCache.get(preset);
     if (!compressed) {
-      const { compressAllPdfImages } = await import(
-        '../../lib/pdf/pdf-compressor'
-      );
+      const { compressAllPdfImages } =
+        await import('../../lib/pdf/pdf-compressor');
       compressed = await compressAllPdfImages(pdfLib, pdfBytes, {
         quality: COMPRESSION_PRESETS[preset].quality,
         mimeType: 'image/jpeg',
@@ -149,9 +148,8 @@ export class PdfGenerator {
     image: ImageFile,
   ): Promise<void> {
     const rawBytes = await this.resolveImageBytes(image);
-    const { toEmbeddableImageBytes } = await import(
-      '../../lib/image/canvas-utils'
-    );
+    const { toEmbeddableImageBytes } =
+      await import('../../lib/image/canvas-utils');
     const { bytes: embedBytes, type: embedType } = await toEmbeddableImageBytes(
       rawBytes,
       image.file.type,
