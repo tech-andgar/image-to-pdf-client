@@ -1,7 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": {
-    "experimentalScannerIgnores": [".claude/"],
     "includes": [
       "src/**",
       "public/**",
@@ -18,7 +17,8 @@
       "!public/cmaps",
       "!public/standard_fonts",
       "!public/wasm",
-      "!public/iccs"
+      "!public/iccs",
+      "!!**/.claude/"
     ]
   },
   "vcs": {
