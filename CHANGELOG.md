@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file.
 - **React Compiler enabled** — `compiler: true` in `@vitejs/plugin-react` auto-memoizes all components at build time; eliminates the need for manual `useMemo`/`useCallback` as the primary optimization layer
 - **Fixed re-render cascade** — `useImageWorkflow` returned a new plain object on every render, causing all `WorkflowContext` consumers to re-render on any state change anywhere in the workflow. Return value now wrapped in `useMemo`; all `useCallback` deps stabilized to specific values instead of whole sub-hook objects. Measured: select-all triggers **54% fewer React fiber commits** (100 → 46)
 - **Memoized list components** — `SortableImageItem`, `ImagePreviewGrid`, `UploadErrorBanner`, `AllowDuplicatesToggle`, `ImageUploaderContent` wrapped in `memo()` — grid no longer re-renders all items when one image is removed
-- **PWA precache −66%** — excluded lazy PDF chunks (pdf-lib, pdfjs-dist, mupdf, streams-polyfill) from service worker precache; initial SW install drops from 1,510 KB to 512 KB. Chunks are cached on first use via existing `CacheFirst` runtime rules
+- **PWA precache −9%** — excluded mupdf (encrypted-PDF only) and streams-polyfill (Safari async-iteration polyfill) from service worker precache; initial SW install drops from 1,510 KB to ~1,374 KB. pdf-lib and pdfjs-dist remain precached for offline PDF generation and import. mupdf and streams-polyfill are cached on first use via `CacheFirst` runtime rules
 
 ### Changed
 

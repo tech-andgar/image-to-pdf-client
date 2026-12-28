@@ -1,6 +1,11 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback } from 'react';
-import { useWorkflow, WorkflowProvider } from '../context/WorkflowContext';
+import {
+  useUpload,
+  useSelection,
+  usePreview,
+  WorkflowProvider,
+} from '../context/WorkflowContext';
 
 const ImagePreviewModal = lazy(() =>
   import('./preview/ImagePreviewModal').then((m) => ({
@@ -26,7 +31,7 @@ const ImagePreviewGrid = lazy(() =>
 import { UploadArea } from './upload/UploadArea';
 
 const UploadErrorBanner = memo(function UploadErrorBanner() {
-  const { upload } = useWorkflow();
+  const upload = useUpload();
   const { uploadError, clearUploadError } = upload;
   if (!uploadError) return null;
   return (
@@ -46,7 +51,7 @@ const UploadErrorBanner = memo(function UploadErrorBanner() {
 });
 
 const AllowDuplicatesToggle = memo(function AllowDuplicatesToggle() {
-  const { upload } = useWorkflow();
+  const upload = useUpload();
   const { allowDuplicates, setAllowDuplicates } = upload;
   return (
     <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
@@ -62,7 +67,9 @@ const AllowDuplicatesToggle = memo(function AllowDuplicatesToggle() {
 });
 
 const ImageUploaderContent = memo(function ImageUploaderContent() {
-  const { upload, preview, selection } = useWorkflow();
+  const upload = useUpload();
+  const preview = usePreview();
+  const selection = useSelection();
   const {
     images,
     isDragOver,
