@@ -2,6 +2,39 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-12-28
+
+### Performance
+
+- **React → Preact/compat** — replaced `@vitejs/plugin-react` with `@preact/preset-vite`; `react`/`react-dom` aliased to `preact/compat`. React chunk reduced 278 kB → 233 kB raw, **89 kB → 79 kB gzip** (~10 kB saved)
+
+### Testing
+
+- **Playwright E2E suite** — added `playwright.config.ts` (Chromium + Firefox) and two test files:
+  - `tests/e2e/health.spec.ts` — page load and upload area visibility
+  - `tests/e2e/image-to-pdf.spec.ts` — upload image → preview → PDF download flow
+- Run with `npx playwright test`
+
+## [0.6.0] - 2026-12-28
+
+### Performance
+
+- **React Compiler enabled** — `compiler: true` in `@vitejs/plugin-react` auto-memoizes all components at build time; eliminates the need for manual `useMemo`/`useCallback` as the primary optimization layer
+- **Fixed re-render cascade** — `useImageWorkflow` returned a new plain object on every render, causing all `WorkflowContext` consumers to re-render on any state change anywhere in the workflow. Return value now wrapped in `useMemo`; all `useCallback` deps stabilized to specific values instead of whole sub-hook objects. Measured: select-all triggers **54% fewer React fiber commits** (100 → 46)
+- **Memoized list components** — `UploadErrorBanner`, `AllowDuplicatesToggle`, `ImageUploaderContent`, `ImagePreviewGrid` wrapped in `memo()` — reduces re-renders driven by prop changes; note: `SortableImageItem` re-renders on list mutations because `useSortable` subscribes to `SortableContext` (inherent `@dnd-kit` constraint)
+- **PWA precache ~1,374 KB** — wasm/, iccs/, cmaps/, standard_fonts/ directories excluded from service worker precache (binary assets fetched on demand); all JS chunks including mupdf and streams-polyfill remain precached for full offline support
+
+### Changed
+
+- **React 19 Context syntax** — replaced `<WorkflowContext.Provider value={...}>` with `<WorkflowContext value={...}>` per React 19 Context-as-provider API
+- Sensor config in `ImagePreviewGrid` moved to module-level constants (was creating new objects each render)
+- `handleDragEnd` in `ImagePreviewGrid` stabilized with `useCallback`
+
+### Fixed
+
+- Suppressed `mupdf` `node:fs` / `module` browser-externalization warnings — mupdf uses WASM at runtime so these are harmless noise
+- Suppressed rolldown `[PLUGIN_TIMINGS]` `bundlerTimings` warning — `vite-plugin-pwa` `closeBundle` hook timing is expected behavior
+
 ## [0.5.9] - 2026-12-28
 
 ### Performance

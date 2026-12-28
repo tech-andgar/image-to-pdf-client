@@ -1,6 +1,6 @@
 import { CheckSquare, ChevronLeft, ChevronRight, Square } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
-import { useWorkflow } from '../../context/WorkflowContext';
+import { useSelection } from '../../context/WorkflowContext';
 import { useTouchSwipe } from '../../hooks/useTouchSwipe';
 import type { ImageFile } from '../../types/image';
 import { Button } from '../ui/button';
@@ -82,7 +82,7 @@ export function ImagePreviewModal({
 
   const swipe = useTouchSwipe(navigateToNext, navigateToPrevious);
 
-  const { selection } = useWorkflow();
+  const selection = useSelection();
   const isSelected = currentImage
     ? selection.selectedIds.has(currentImage.id)
     : false;

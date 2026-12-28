@@ -15,7 +15,7 @@ Desarrollar una aplicación web responsiva que permita a los usuarios fusionar m
 
 ### **LOGROS ALCANZADOS:**
 
-- ✅ **Fase 1 completa:** Proyecto configurado con tecnologías modernas (React 19.2, TypeScript, Vite, shadcn/ui)
+- ✅ **Fase 1 completa:** Proyecto configurado con tecnologías modernas (Preact 11.3.0 vía preact/compat, TypeScript, Vite, shadcn/ui)
 - ✅ **Fase 2 completa:** Componentes de carga de archivos con arquitectura limpia implementados
 - ✅ **Fase 3 completa:** Drag & drop reordering fully funcional en mobile y desktop
   - Galería responsiva con thumbnails ordenables via @dnd-kit
