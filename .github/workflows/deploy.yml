@@ -53,9 +53,9 @@ jobs:
 
     - name: Setup pnpm
       if: needs.check-changes.outputs.source-changed == 'true'
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@v6
       with:
-        version: 10
+        version: 12
         run_install: false
 
     - name: Get pnpm store directory
@@ -111,9 +111,9 @@ jobs:
         node-version: '24'
 
     - name: Setup pnpm
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@v6
       with:
-        version: 10
+        version: 12
         run_install: false
 
     - name: Install dependencies
@@ -174,7 +174,7 @@ jobs:
 
     - name: Create tag and GitHub Release
       if: steps.tag_check.outputs.exists == 'false'
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       with:
         tag_name: v${{ steps.pkg.outputs.version }}
         name: v${{ steps.pkg.outputs.version }}
