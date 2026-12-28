@@ -65,7 +65,9 @@ export const ImagePreviewGrid = memo(function ImagePreviewGrid({
 
   const handlePreviewById = useCallback(
     (imageId: string) => {
-      const idx = uploadedImagesRef.current.findIndex((img) => img.id === imageId);
+      const idx = uploadedImagesRef.current.findIndex(
+        (img) => img.id === imageId,
+      );
       if (idx !== -1) onPreviewImage(idx);
     },
     [onPreviewImage],
