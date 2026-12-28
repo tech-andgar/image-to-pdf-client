@@ -125,4 +125,3 @@ export function calculateCompressionStats(
     time_elapsed: 0,
   };
 }
-
