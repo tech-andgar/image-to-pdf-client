@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.1] - 2026-12-28
+
+### Performance
+
+- **React → Preact/compat** — replaced `@vitejs/plugin-react` with `@preact/preset-vite`; `react`/`react-dom` aliased to `preact/compat`. React chunk reduced 278 kB → 233 kB raw, **89 kB → 79 kB gzip** (~10 kB saved)
+
+### Testing
+
+- **Playwright E2E suite** — added `playwright.config.ts` (Chromium + Firefox) and two test files:
+  - `tests/e2e/health.spec.ts` — page load and upload area visibility
+  - `tests/e2e/image-to-pdf.spec.ts` — upload image → preview → PDF download flow
+- Run with `npx playwright test`
+
 ## [0.6.0] - 2026-12-28
 
 ### Performance
