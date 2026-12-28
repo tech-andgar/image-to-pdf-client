@@ -1,9 +1,9 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback } from 'react';
 import {
-  useUpload,
-  useSelection,
   usePreview,
+  useSelection,
+  useUpload,
   WorkflowProvider,
 } from '../context/WorkflowContext';
 

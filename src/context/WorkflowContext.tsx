@@ -1,22 +1,37 @@
 import { createContext, type ReactNode, useContext } from 'react';
-import { useImageWorkflow } from '../hooks/useImageWorkflow';
 import type { WorkflowState } from '../hooks/useImageWorkflow';
+import { useImageWorkflow } from '../hooks/useImageWorkflow';
 
 // Five independent slice contexts so consumers only re-render when their
 // specific slice changes, not when any part of the workflow state updates.
-const UploadContext = createContext<WorkflowState['upload'] | undefined>(undefined);
-const SelectionContext = createContext<WorkflowState['selection'] | undefined>(undefined);
-const PreviewContext = createContext<WorkflowState['preview'] | undefined>(undefined);
-const CompressionContext = createContext<WorkflowState['compression'] | undefined>(undefined);
-const ExportContext = createContext<WorkflowState['export'] | undefined>(undefined);
+const UploadContext = createContext<WorkflowState['upload'] | undefined>(
+  undefined,
+);
+const SelectionContext = createContext<WorkflowState['selection'] | undefined>(
+  undefined,
+);
+const PreviewContext = createContext<WorkflowState['preview'] | undefined>(
+  undefined,
+);
+const CompressionContext = createContext<
+  WorkflowState['compression'] | undefined
+>(undefined);
+const ExportContext = createContext<WorkflowState['export'] | undefined>(
+  undefined,
+);
 
 interface WorkflowProviderProps {
   readonly children: ReactNode;
 }
 
 export function WorkflowProvider({ children }: WorkflowProviderProps) {
-  const { upload, selection, preview, compression, export: exp } =
-    useImageWorkflow();
+  const {
+    upload,
+    selection,
+    preview,
+    compression,
+    export: exp,
+  } = useImageWorkflow();
   return (
     <UploadContext value={upload}>
       <SelectionContext value={selection}>
@@ -33,9 +48,7 @@ export function WorkflowProvider({ children }: WorkflowProviderProps) {
 function useSlice<T>(ctx: React.Context<T | undefined>, name: string): T {
   const value = useContext(ctx);
   if (value === undefined) {
-    throw new Error(
-      `use${name} must be used within a WorkflowProvider.`,
-    );
+    throw new Error(`use${name} must be used within a WorkflowProvider.`);
   }
   return value;
 }
