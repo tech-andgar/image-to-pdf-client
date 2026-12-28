@@ -6,8 +6,13 @@ test('page loads and shows upload area', async ({ page }) => {
   await expect(page.getByRole('button', { name: /seleccionar imágenes/i })).toBeVisible();
 });
 
-test('upload area accepts click', async ({ page }) => {
+test('upload area click opens file picker', async ({ page }) => {
   await page.goto('/');
   const uploadBtn = page.getByRole('button', { name: /seleccionar imágenes/i });
   await expect(uploadBtn).toBeEnabled();
+  const [fileChooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    uploadBtn.click(),
+  ]);
+  expect(fileChooser).toBeTruthy();
 });
