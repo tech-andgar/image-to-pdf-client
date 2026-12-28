@@ -26,7 +26,7 @@ jobs:
           fi
 
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            if git diff --quiet HEAD~1 -- src/ public/ package.json tsconfig.json vite.config.ts postcss.config.js components.json index.html '*.config.js' '*.config.ts'; then
+            if git diff --quiet HEAD~1 -- src/ public/ package.json tsconfig.json vite.config.ts biome.json postcss.config.js components.json index.html '*.config.js' '*.config.ts'; then
               echo "source-changed=false" >> $GITHUB_OUTPUT
             else
               echo "source-changed=true" >> $GITHUB_OUTPUT

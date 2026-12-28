@@ -1,8 +1,0 @@
-{
-  "extends": ["stylelint-config-standard", "stylelint-config-tailwindcss"],
-  "rules": {
-    "at-rule-no-unknown": null,
-    "at-rule-prelude-no-invalid": null,
-    "no-descending-specificity": null
-  }
-}

@@ -2,8 +2,8 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { AlertCircle, Grip, Trash2 } from 'lucide-react';
 import { memo } from 'react';
-import type { ImageFile } from '../../types/image';
 import { Button } from '@/components/ui/button';
+import type { ImageFile } from '../../types/image';
 
 interface SortableImageItemProps {
   image: ImageFile;

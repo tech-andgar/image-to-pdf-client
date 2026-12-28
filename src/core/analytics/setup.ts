@@ -1,3 +1,4 @@
+import { analytics } from './index';
 import { AmplitudeProvider } from './providers/amplitude';
 import { DatadogProvider } from './providers/datadog';
 import { FirebaseProvider } from './providers/firebase';
@@ -7,7 +8,6 @@ import { HotjarProvider } from './providers/hotjar';
 import { MixpanelProvider } from './providers/mixpanel';
 import { PostHogProvider } from './providers/posthog';
 import { SentryProvider } from './providers/sentry';
-import { analytics } from './index';
 
 analytics.registerFactory(
   'google-analytics',

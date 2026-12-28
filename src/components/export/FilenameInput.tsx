@@ -1,11 +1,11 @@
 import { X } from 'lucide-react';
 import { useId, useMemo, useRef } from 'react';
-import { DateTokenBadges } from './DateTokenBadges';
 import { Button } from '@/components/ui/button';
 import {
   type DateTokenLabel,
   formatDateToken,
 } from '@/services/file/dateTokens';
+import { DateTokenBadges } from './DateTokenBadges';
 
 interface FilenameInputProps {
   filename: string;

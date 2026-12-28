@@ -43,7 +43,8 @@ export interface IUrlShareService {
 
 /** Servicio de compartir compuesto que puede manejar ambos tipos */
 export interface IUniversalShareService
-  extends IFileShareService, IUrlShareService {
+  extends IFileShareService,
+    IUrlShareService {
   // Combined interface
 }
 
@@ -137,7 +138,7 @@ export class WebShareAPIService implements IUniversalShareService {
     return (
       !!navigator.share &&
       'canShare' in navigator.share &&
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // biome-ignore lint/suspicious/noExplicitAny: Check if canShare exists
       (navigator.share as any).canShare(data)
     );
   };

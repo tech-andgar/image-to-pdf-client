@@ -18,8 +18,9 @@ export function useFileProcessor(allowDuplicates: boolean) {
 
       let pdfImages: ImageFile[] = [];
       if (pdfFiles.length > 0) {
-        const { pdfToImageFiles } =
-          await import('../../services/pdfImportService');
+        const { pdfToImageFiles } = await import(
+          '../../services/pdfImportService'
+        );
         pdfImages = (
           await Promise.all(pdfFiles.map((pdf) => pdfToImageFiles(pdf)))
         ).flat();
