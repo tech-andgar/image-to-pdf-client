@@ -157,7 +157,7 @@ trigger: always_on
 ### **Requisitos Técnicos y de Liderazgo (Rol de Tech Lead):**
 
 **1. Arquitectura y Pila Tecnológica:**
-*   **Framework Frontend:** React 19.2.0 con TypeScript para type safety, mejores DX y desarrollo sostenible.
+*   **Framework Frontend:** Preact 11.3.0 (preact/compat) con TypeScript para type safety, mejores DX y desarrollo sostenible.
 *   **Arquitectura:** Patrón de separación limpia con capas arquitectónicas bien definidas:
     *   **Layer de Tipos:** Definiciones TypeScript compartidas en `src/types/`
     *   **Layer de Servicios:** Funciones puras en `src/services/` para lógica de negocio no-UI

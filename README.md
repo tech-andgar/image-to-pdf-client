@@ -1,6 +1,6 @@
 # DocuMergePDF
 
-[![React](https://img.shields.io/badge/React-19.2.8-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![Preact](https://img.shields.io/badge/Preact-11.3.0-673AB8?style=flat-square&logo=preact)](https://preactjs.com/)
 [![Vite](https://img.shields.io/badge/Vite-8.2.1-646CFF?style=flat-square&logo=vite)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 
@@ -17,7 +17,7 @@
 
 ### Phase 1: Project Setup & Modern Stack
 
-- ✅ **React 19.2.0** with TypeScript 5.6.3
+- ✅ **Preact 11.3.0** (via preact/compat) with TypeScript 5.6.3
 - ✅ **Vite 8.2.1** development server & build optimization
 - ✅ **shadcn/ui** + Tailwind CSS 4.3.3 for responsive design
 - ✅ **PWA support** with Vite PWA plugin for offline functionality
@@ -288,7 +288,7 @@ analytics.init(); // Only activates providers whose SDK is loaded
 
 ### **Frontend Stack**
 
-- **React 19.2.0**: Latest React with concurrent features
+- **Preact 11.3.0** (preact/compat): Drop-in React replacement, ~3 kB runtime
 - **TypeScript 5.6.3**: Full type coverage with strict mode
 - **Vite 8.2.1**: Lightning-fast dev server and optimized builds
 - **shadcn/ui + Tailwind**: Modern, accessible UI components
@@ -646,7 +646,7 @@ class NewShareService implements IFileShareService {
 
 ### **Technical Stack Excellence** ✨
 
-- **React 19.2.8** + **Vite 8.2.1**
+- **Preact 11.3.0** + **Vite 8.2.1**
 - **shadcn/ui** + **Tailwind CSS 4.3.3** + **DND Kit 6.3.1**
 - **PDF-lib 1.17.1** + **Biome 2.5.7**
 - **Flutter Integration** + **Android Emulation** + **Cross-Platform Testing**
