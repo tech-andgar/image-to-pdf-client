@@ -1,7 +1,7 @@
 import { AlertCircle, FileDown, Loader2, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useWorkflow } from '@/context/WorkflowContext';
-import { formatFileSize } from '../../lib/image/compression';
+import { formatFileSize } from '../../lib/format';
 import { FilenameInput } from './FilenameInput';
 
 interface ShareResult {

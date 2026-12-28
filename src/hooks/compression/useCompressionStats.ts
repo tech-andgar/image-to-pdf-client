@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { SIGNIFICANT_SAVINGS_THRESHOLD } from '../../config/limits';
-import { formatFileSize } from '../../lib/image/compression';
+import { formatFileSize } from '../../lib/format';
 import type { CompressionStats } from '../../types/image';
 
 export function useCompressionStats(compressionStats: CompressionStats | null) {
