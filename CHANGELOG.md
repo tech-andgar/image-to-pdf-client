@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0] - 2026-12-28
+
+### Performance
+
+- **React Compiler enabled** — `compiler: true` in `@vitejs/plugin-react` auto-memoizes all components at build time; eliminates the need for manual `useMemo`/`useCallback` as the primary optimization layer
+- **Fixed re-render cascade** — `useImageWorkflow` returned a new plain object on every render, causing all `WorkflowContext` consumers to re-render on any state change anywhere in the workflow. Return value now wrapped in `useMemo`; all `useCallback` deps stabilized to specific values instead of whole sub-hook objects. Measured: select-all triggers **54% fewer React fiber commits** (100 → 46)
+- **Memoized list components** — `SortableImageItem`, `ImagePreviewGrid`, `UploadErrorBanner`, `AllowDuplicatesToggle`, `ImageUploaderContent` wrapped in `memo()` — grid no longer re-renders all items when one image is removed
+- **PWA precache −66%** — excluded lazy PDF chunks (pdf-lib, pdfjs-dist, mupdf, streams-polyfill) from service worker precache; initial SW install drops from 1,510 KB to 512 KB. Chunks are cached on first use via existing `CacheFirst` runtime rules
+
+### Changed
+
+- **React 19 Context syntax** — replaced `<WorkflowContext.Provider value={...}>` with `<WorkflowContext value={...}>` per React 19 Context-as-provider API
+- Sensor config in `ImagePreviewGrid` moved to module-level constants (was creating new objects each render)
+- `handleDragEnd` in `ImagePreviewGrid` stabilized with `useCallback`
+
+### Fixed
+
+- Suppressed `mupdf` `node:fs` / `module` browser-externalization warnings — mupdf uses WASM at runtime so these are harmless noise
+- Suppressed rolldown `[PLUGIN_TIMINGS]` `bundlerTimings` warning — `vite-plugin-pwa` `closeBundle` hook timing is expected behavior
+
 ## [0.5.9] - 2026-12-28
 
 ### Performance
