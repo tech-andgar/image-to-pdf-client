@@ -4,10 +4,10 @@ import type {
   CompressionResult,
   CompressionStats,
 } from '../../types/image';
-import { loadImageFromUrl } from './canvas-utils';
 import { compressInWorker } from './compression-worker-pool';
 
-function loadImageFromFile(file: File): Promise<HTMLImageElement> {
+async function loadImageFromFile(file: File): Promise<HTMLImageElement> {
+  const { loadImageFromUrl } = await import('./canvas-utils');
   const url = URL.createObjectURL(file);
   return loadImageFromUrl(url).finally(() => URL.revokeObjectURL(url));
 }
@@ -126,13 +126,3 @@ export function calculateCompressionStats(
   };
 }
 
-export function formatFileSize(bytes: number): string {
-  const units = ['B', 'KB', 'MB', 'GB'];
-  let size = bytes;
-  let i = 0;
-  while (size >= 1024 && i < units.length - 1) {
-    size /= 1024;
-    i++;
-  }
-  return `${size.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-}

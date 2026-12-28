@@ -1,9 +1,16 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { useWorkflow, WorkflowProvider } from '../context/WorkflowContext';
-import { CompressionControls } from './compression/CompressionControls';
-import { ExportSection } from './export/ExportSection';
 import { ImagePreviewModal } from './preview/ImagePreviewModal';
+
+const CompressionControls = lazy(() =>
+  import('./compression/CompressionControls').then((m) => ({
+    default: m.CompressionControls,
+  })),
+);
+const ExportSection = lazy(() =>
+  import('./export/ExportSection').then((m) => ({ default: m.ExportSection })),
+);
 
 const ImagePreviewGrid = lazy(() =>
   import('./preview/ImagePreviewGrid').then((m) => ({
@@ -137,9 +144,17 @@ function ImageUploaderContent() {
         </Suspense>
       )}
 
-      {hasImages && <CompressionControls />}
+      {hasImages && (
+        <Suspense fallback={null}>
+          <CompressionControls />
+        </Suspense>
+      )}
 
-      {hasImages && <ExportSection />}
+      {hasImages && (
+        <Suspense fallback={null}>
+          <ExportSection />
+        </Suspense>
+      )}
 
       <ImagePreviewModal
         images={images}
