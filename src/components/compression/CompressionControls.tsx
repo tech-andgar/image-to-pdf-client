@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { useWorkflow } from '@/context/WorkflowContext';
+import { useCompression } from '@/context/WorkflowContext';
 import type { CompressionPreset } from '@/types/image';
 
 const PRESET_LABELS: Record<
@@ -61,7 +61,7 @@ function PresetGrid({
 }
 
 export function CompressionControls() {
-  const { compression } = useWorkflow();
+  const compression = useCompression();
   const {
     isCompressing,
     error: compressionError,

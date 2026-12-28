@@ -1,6 +1,11 @@
 import { AlertCircle, CheckSquare, Square, Trash2, X } from 'lucide-react';
-import { lazy, Suspense } from 'react';
-import { useWorkflow, WorkflowProvider } from '../context/WorkflowContext';
+import { lazy, memo, Suspense, useCallback } from 'react';
+import {
+  usePreview,
+  useSelection,
+  useUpload,
+  WorkflowProvider,
+} from '../context/WorkflowContext';
 
 const ImagePreviewModal = lazy(() =>
   import('./preview/ImagePreviewModal').then((m) => ({
@@ -25,8 +30,8 @@ const ImagePreviewGrid = lazy(() =>
 
 import { UploadArea } from './upload/UploadArea';
 
-function UploadErrorBanner() {
-  const { upload } = useWorkflow();
+const UploadErrorBanner = memo(function UploadErrorBanner() {
+  const upload = useUpload();
   const { uploadError, clearUploadError } = upload;
   if (!uploadError) return null;
   return (
@@ -43,10 +48,10 @@ function UploadErrorBanner() {
       </button>
     </div>
   );
-}
+});
 
-function AllowDuplicatesToggle() {
-  const { upload } = useWorkflow();
+const AllowDuplicatesToggle = memo(function AllowDuplicatesToggle() {
+  const upload = useUpload();
   const { allowDuplicates, setAllowDuplicates } = upload;
   return (
     <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
@@ -59,10 +64,12 @@ function AllowDuplicatesToggle() {
       Permitir duplicadas
     </label>
   );
-}
+});
 
-function ImageUploaderContent() {
-  const { upload, preview, selection } = useWorkflow();
+const ImageUploaderContent = memo(function ImageUploaderContent() {
+  const upload = useUpload();
+  const preview = usePreview();
+  const selection = useSelection();
   const {
     images,
     isDragOver,
@@ -87,15 +94,25 @@ function ImageUploaderContent() {
   const selectedCount = selectedIds.size;
   const allSelected = selectedCount === images.length && images.length > 0;
 
+  const onDrop = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => handleDrop(e.dataTransfer.files),
+    [handleDrop],
+  );
+  const onFileSelect = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) =>
+      handleFileSelect(e.target.files),
+    [handleFileSelect],
+  );
+
   return (
     <div className="w-full space-y-4">
       <UploadArea
         isDragOver={isDragOver}
         isProcessing={isProcessing}
-        onDragOver={() => handleDragOver()}
-        onDragLeave={() => handleDragLeave()}
-        onDrop={(e) => handleDrop(e.dataTransfer.files)}
-        onFileSelect={(e) => handleFileSelect(e.target.files)}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={onDrop}
+        onFileSelect={onFileSelect}
       />
 
       <UploadErrorBanner />
@@ -172,7 +189,7 @@ function ImageUploaderContent() {
       </Suspense>
     </div>
   );
-}
+});
 
 export function ImageUploader() {
   return (
