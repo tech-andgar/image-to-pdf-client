@@ -13,7 +13,9 @@ import type { ImageFile } from '../../types/image';
 import { SortableImageItem } from './SortableImageItem';
 
 const POINTER_SENSOR_OPTIONS = { activationConstraint: { distance: 5 } };
-const TOUCH_SENSOR_OPTIONS = { activationConstraint: { delay: 150, tolerance: 8 } };
+const TOUCH_SENSOR_OPTIONS = {
+  activationConstraint: { delay: 150, tolerance: 8 },
+};
 
 interface ImagePreviewGridProps {
   readonly uploadedImages: ImageFile[];
@@ -37,19 +39,32 @@ export const ImagePreviewGrid = memo(function ImagePreviewGrid({
     useSensor(TouchSensor, TOUCH_SENSOR_OPTIONS),
   );
 
-  const handleDragEnd = useCallback((event: DragEndEvent) => {
-    const { active, over } = event;
-    if (!over) return;
-    const activeId = active.id as string;
-    const overId = over.id as string;
-    if (activeId !== overId) {
-      const oldIndex = uploadedImages.findIndex((img) => img.id === activeId);
-      const newIndex = uploadedImages.findIndex((img) => img.id === overId);
-      if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
-        onReorderImages(oldIndex, newIndex);
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over) return;
+      const activeId = active.id as string;
+      const overId = over.id as string;
+      if (activeId !== overId) {
+        const oldIndex = uploadedImages.findIndex((img) => img.id === activeId);
+        const newIndex = uploadedImages.findIndex((img) => img.id === overId);
+        if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
+          onReorderImages(oldIndex, newIndex);
+        }
       }
-    }
-  }, [uploadedImages, onReorderImages]);
+    },
+    [uploadedImages, onReorderImages],
+  );
+
+  // Translate stable imageId → current index so SortableImageItem doesn't
+  // receive a position-dependent prop that changes on every removal.
+  const handlePreviewById = useCallback(
+    (imageId: string) => {
+      const idx = uploadedImages.findIndex((img) => img.id === imageId);
+      if (idx !== -1) onPreviewImage(idx);
+    },
+    [uploadedImages, onPreviewImage],
+  );
 
   if (uploadedImages.length === 0) return null;
 
@@ -64,15 +79,14 @@ export const ImagePreviewGrid = memo(function ImagePreviewGrid({
         strategy={rectSortingStrategy}
       >
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 relative">
-          {uploadedImages.map((image, index) => (
+          {uploadedImages.map((image) => (
             <SortableImageItem
               key={image.id}
               image={image}
-              index={index}
               isSelected={selectedIds.has(image.id)}
               onToggleSelect={onToggleSelect}
               onRemoveImage={onRemoveImage}
-              onPreviewImage={onPreviewImage}
+              onPreviewImage={handlePreviewById}
             />
           ))}
         </div>

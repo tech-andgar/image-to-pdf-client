@@ -138,10 +138,11 @@ export default defineConfig({
           'iccs/**',
           'cmaps/**',
           'standard_fonts/**',
-          // Large lazy chunks — runtimeCaching (CacheFirst) handles these on first use,
-          // so excluding them from precache cuts initial SW install by ~900 KB.
-          'assets/pdf-*.js',
+          // mupdf is only needed for encrypted PDFs — exclude from precache;
+          // CacheFirst runtime rule caches it on first encrypted-PDF open.
           'assets/mupdf-*.js',
+          // streams-polyfill only loads on Safari lacking async iteration;
+          // most users never fetch it, so skip precache.
           'assets/streams-polyfill-*.js',
         ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB
