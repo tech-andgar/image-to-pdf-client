@@ -181,6 +181,17 @@ export default defineConfig({
               },
             },
           },
+          {
+            urlPattern: /\.wasm$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'wasm-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year — wasm files are content-addressed
+              },
+            },
+          },
         ],
       },
     }),
@@ -207,6 +218,9 @@ export default defineConfig({
           // Separate pdf-lib and compression libraries
           if (id.includes('pdf-lib')) {
             return 'pdf';
+          }
+          if (id.includes('node_modules/mupdf')) {
+            return undefined; // keep as separate dynamic chunk — wasm must not load at startup
           }
           if (id.includes('pdfjs-dist')) {
             return undefined; // let rolldown split naturally — don't force into vendor-libs
