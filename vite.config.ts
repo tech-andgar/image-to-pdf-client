@@ -35,7 +35,7 @@ function htmlAppMetaPlugin(): Plugin {
     transformIndexHtml(html) {
       const gaId = process.env.VITE_GA_ID ?? '';
       const gaBlock = gaId
-        ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>
+        ? `<script defer src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
