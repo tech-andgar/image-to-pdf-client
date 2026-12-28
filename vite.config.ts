@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { vite as millionLint } from '@million/lint';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
@@ -74,7 +73,6 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(version),
   },
   plugins: [
-    ...(process.env.NODE_ENV !== 'production' ? [millionLint({ filter: { include: 'src/**/*.{tsx,jsx}' } })] : []),
     mupdfWasmPublicPlugin(
       process.env.GITHUB_PAGES ? '/image-to-pdf-client-public/' : '/',
     ),
