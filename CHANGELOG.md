@@ -8,10 +8,13 @@ All notable changes to this project will be documented in this file.
 
 - Deferred Google Analytics script load (`async` → `defer`) — removes 186 kB from cold start critical path
 - Lazy-loaded `ImagePreviewGrid` via `React.lazy` — dnd-kit chunk (53 kB) now skipped on cold start, loads only when first image is uploaded
-- mupdf chunk excluded from `vendor-libs` — wasm no longer downloaded at startup, only when opening encrypted PDFs
-- Added CacheFirst service worker rule for `.wasm` files — repeat visits serve wasm from SW cache instantly
 
 ## [0.5.5] - 2026-12-27
+
+### Performance
+
+- mupdf chunk excluded from `vendor-libs` — wasm no longer downloaded at startup, only when opening encrypted PDFs
+- Added CacheFirst service worker rule for `.wasm` files — repeat visits serve wasm from SW cache instantly
 
 ### Changed
 
