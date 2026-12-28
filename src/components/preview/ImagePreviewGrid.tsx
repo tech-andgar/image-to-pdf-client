@@ -8,7 +8,7 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
-import { memo, useCallback, useRef } from 'react';
+import { memo, useCallback, useLayoutEffect, useRef } from 'react';
 import type { ImageFile } from '../../types/image';
 import { SortableImageItem } from './SortableImageItem';
 
@@ -61,7 +61,9 @@ export const ImagePreviewGrid = memo(function ImagePreviewGrid({
   // the callback identity stable across image removals, preserving memo()
   // bailout on every surviving SortableImageItem.
   const uploadedImagesRef = useRef(uploadedImages);
-  uploadedImagesRef.current = uploadedImages;
+  useLayoutEffect(() => {
+    uploadedImagesRef.current = uploadedImages;
+  });
 
   const handlePreviewById = useCallback(
     (imageId: string) => {

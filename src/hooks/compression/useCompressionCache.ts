@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import type {
   CompressionPreset,
   CompressionResult,
@@ -56,14 +56,17 @@ export function useCompressionCache() {
     cacheRef.current = new Map();
   }, []);
 
-  return {
-    get originals() {
-      return originalsRef.current;
-    },
-    mergeOriginals,
-    get,
-    set,
-    isAllCached,
-    reset,
-  };
+  return useMemo(
+    () => ({
+      get originals() {
+        return originalsRef.current;
+      },
+      mergeOriginals,
+      get,
+      set,
+      isAllCached,
+      reset,
+    }),
+    [mergeOriginals, get, set, isAllCached, reset],
+  );
 }

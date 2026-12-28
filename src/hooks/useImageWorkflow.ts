@@ -177,68 +177,27 @@ export function useImageWorkflow() {
     [modalIsOpen, modalCurrentIndex],
   );
 
-  return useMemo(
+  // Each slice is memoized independently — only the changed slice gets a new
+  // object reference, so only the matching context fires, and only its
+  // consumers re-render.
+  const uploadSlice = useMemo(
     () => ({
-      upload: {
-        images: uploadedImages,
-        isDragOver,
-        isProcessing,
-        allowDuplicates,
-        setAllowDuplicates,
-        uploadError,
-        clearUploadError,
-        reorderImages,
-        handleDragOver,
-        handleDragLeave,
-        handleDrop,
-        handleFileSelect,
-        handleRemoveImage,
-        clearAllImages,
-      },
-      selection: {
-        selectedIds,
-        selectedImages,
-        toggle,
-        selectAll,
-        selectNone,
-      },
-      preview: {
-        modal: previewModalStable,
-        open: openPreviewModal,
-        close: closePreviewModal,
-        setImage: setPreviewImage,
-      },
-      compression: {
-        isCompressing,
-        error: compressionError,
-        clearError: clearCompressionError,
-        currentPreset,
-        progress: compressionProgress,
-        formattedStats,
-        hasSignificantSavings,
-        currentPresetCached,
-        allPdfSourced,
-        handleCompress,
-        handlePresetChange,
-      },
-      export: {
-        isGenerating,
-        isLoadingLibrary,
-        isSharing,
-        error: exportError,
-        clearError: clearExportError,
-        shareResult,
-        clearShareResult,
-        filename,
-        setFilename,
-        previewFilename,
-        lastPdfSize,
-        exportToPDF,
-        shareToPDF,
-      },
+      images: uploadedImages,
+      isDragOver,
+      isProcessing,
+      allowDuplicates,
+      setAllowDuplicates,
+      uploadError,
+      clearUploadError,
+      reorderImages,
+      handleDragOver,
+      handleDragLeave,
+      handleDrop,
+      handleFileSelect,
+      handleRemoveImage,
+      clearAllImages,
     }),
     [
-      // upload
       uploadedImages,
       isDragOver,
       isProcessing,
@@ -253,18 +212,39 @@ export function useImageWorkflow() {
       handleFileSelect,
       handleRemoveImage,
       clearAllImages,
-      // selection
-      selectedIds,
-      selectedImages,
-      toggle,
-      selectAll,
-      selectNone,
-      // preview
-      previewModalStable,
-      openPreviewModal,
-      closePreviewModal,
-      setPreviewImage,
-      // compression
+    ],
+  );
+
+  const selectionSlice = useMemo(
+    () => ({ selectedIds, selectedImages, toggle, selectAll, selectNone }),
+    [selectedIds, selectedImages, toggle, selectAll, selectNone],
+  );
+
+  const previewSlice = useMemo(
+    () => ({
+      modal: previewModalStable,
+      open: openPreviewModal,
+      close: closePreviewModal,
+      setImage: setPreviewImage,
+    }),
+    [previewModalStable, openPreviewModal, closePreviewModal, setPreviewImage],
+  );
+
+  const compressionSlice = useMemo(
+    () => ({
+      isCompressing,
+      error: compressionError,
+      clearError: clearCompressionError,
+      currentPreset,
+      progress: compressionProgress,
+      formattedStats,
+      hasSignificantSavings,
+      currentPresetCached,
+      allPdfSourced,
+      handleCompress,
+      handlePresetChange,
+    }),
+    [
       isCompressing,
       compressionError,
       clearCompressionError,
@@ -276,7 +256,26 @@ export function useImageWorkflow() {
       allPdfSourced,
       handleCompress,
       handlePresetChange,
-      // export
+    ],
+  );
+
+  const exportSlice = useMemo(
+    () => ({
+      isGenerating,
+      isLoadingLibrary,
+      isSharing,
+      error: exportError,
+      clearError: clearExportError,
+      shareResult,
+      clearShareResult,
+      filename,
+      setFilename,
+      previewFilename,
+      lastPdfSize,
+      exportToPDF,
+      shareToPDF,
+    }),
+    [
       isGenerating,
       isLoadingLibrary,
       isSharing,
@@ -292,6 +291,14 @@ export function useImageWorkflow() {
       shareToPDF,
     ],
   );
+
+  return {
+    upload: uploadSlice,
+    selection: selectionSlice,
+    preview: previewSlice,
+    compression: compressionSlice,
+    export: exportSlice,
+  };
 }
 
 export type WorkflowState = ReturnType<typeof useImageWorkflow>;
