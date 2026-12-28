@@ -1,7 +1,7 @@
 {
   "name": "documerge-pdf",
   "private": true,
-  "version": "0.5.9.1",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "copy-pdfjs": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
@@ -42,8 +42,10 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "babel-plugin-react-compiler": "1.0.0",
     "globals": "17.15.1",
     "husky": "9.1.7",
+    "oxc-transform-react": "^0.163.0",
     "postcss": "8.5.35",
     "react-grab": "0.2.0",
     "tailwindcss": "4.3.5",
