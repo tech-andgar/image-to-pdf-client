@@ -12,8 +12,11 @@ test.describe('image to PDF flow', () => {
     const fileInput = page.locator('input[type="file"]');
     await fileInput.setInputFiles(FIXTURE);
 
-    // Preview grid should appear
-    await expect(page.locator('img[alt]').first()).toBeVisible({ timeout: 10000 });
+    // Preview grid should appear with decoded image
+    const img = page.locator('img[alt]').first();
+    await expect(img).toBeVisible({ timeout: 10000 });
+    const naturalWidth = await img.evaluate((el: HTMLImageElement) => el.naturalWidth);
+    expect(naturalWidth, 'preview image failed to decode').toBeGreaterThan(0);
 
     // Export section should appear
     await expect(page.getByText(/exportar a pdf/i)).toBeVisible({ timeout: 10000 });
