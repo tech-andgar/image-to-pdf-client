@@ -46,15 +46,22 @@ function makePng(width = 80, height = 80): Buffer {
 
   // zlib store block (no compression, just wrap)
   const len = rawBuf.length;
-  const nlen = (~len) & 0xffff;
+  const nlen = ~len & 0xffff;
   const block = Buffer.from([
-    0x78, 0x9c,
+    0x78,
+    0x9c,
     0x01,
-    len & 0xff, (len >> 8) & 0xff,
-    nlen & 0xff, (nlen >> 8) & 0xff,
+    len & 0xff,
+    (len >> 8) & 0xff,
+    nlen & 0xff,
+    (nlen >> 8) & 0xff,
   ]);
-  let s1 = 1, s2 = 0;
-  for (const b of rawBuf) { s1 = (s1 + b) % 65521; s2 = (s2 + s1) % 65521; }
+  let s1 = 1,
+    s2 = 0;
+  for (const b of rawBuf) {
+    s1 = (s1 + b) % 65521;
+    s2 = (s2 + s1) % 65521;
+  }
   const adler = Buffer.alloc(4);
   adler.writeUInt32BE((s2 << 16) | s1);
   const idat = Buffer.concat([block, rawBuf, adler]);
@@ -104,10 +111,11 @@ test.describe('DocumergePDF — post-deploy smoke', () => {
     await page.waitForLoadState('networkidle');
 
     // Upload an image to trigger mupdf lazy-init
-    const wasmLoaded = page.waitForResponse(
-      (res) => res.url().includes('mupdf-wasm.wasm'),
-      { timeout: 15_000 },
-    ).catch(() => null);
+    const wasmLoaded = page
+      .waitForResponse((res) => res.url().includes('mupdf-wasm.wasm'), {
+        timeout: 15_000,
+      })
+      .catch(() => null);
     await page.locator('input[type="file"]').setInputFiles(tmpPng());
     await wasmLoaded;
 

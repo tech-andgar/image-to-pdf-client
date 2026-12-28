@@ -1,16 +1,17 @@
 {
   "name": "documerge-pdf",
   "private": true,
-  "version": "0.5.9.1",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
-    "copy-pdfjs": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
-    "postinstall": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
+    "copy-pdfjs": "bun scripts/copy-pdfjs-assets.ts",
+    "postinstall": "bun scripts/copy-pdfjs-assets.ts",
     "dev": "vite",
     "build": "vite build",
     "lint": "biome check .",
     "lint:fix": "biome check . --fix",
     "format": "biome format . --write",
+    "check": "bun x tsc --noEmit",
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "prepare": "husky"
@@ -35,20 +36,33 @@
     "web-streams-polyfill": "4.5.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12",
+    "@biomejs/biome": "^2.6.12",
     "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "babel-plugin-react-compiler": "1.0.0",
     "globals": "17.15.1",
     "husky": "9.1.7",
+    "oxc-transform-react": "^0.163.0",
     "postcss": "8.5.35",
     "react-grab": "0.2.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.4",
     "vite-plugin-pwa": "2.0.0"
-  }
+  },
+  "overrides": {
+    "serialize-javascript": ">=7.0.5"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "vite",
+    "@biomejs/biome",
+    "mupdf",
+    "oxc-transform-react",
+    "husky"
+  ]
 }

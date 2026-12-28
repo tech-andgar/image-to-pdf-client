@@ -77,7 +77,7 @@ export default defineConfig({
       process.env.GITHUB_PAGES ? '/image-to-pdf-client-public/' : '/',
     ),
     htmlAppMetaPlugin(),
-    react(),
+    react({ compiler: true }),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: {
@@ -209,6 +209,22 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      checks: {
+        bundlerTimings: false,
+      },
+      onwarn(warning, warn) {
+        // mupdf imports node:fs / module for its Node.js path; it uses WASM in
+        // the browser so these externalisations are harmless.
+        if (
+          warning.message?.includes(
+            'has been externalized for browser compatibility',
+          ) &&
+          warning.message?.includes('mupdf')
+        ) {
+          return;
+        }
+        warn(warning);
+      },
       treeshake: {
         moduleSideEffects: false,
         propertyReadSideEffects: false,

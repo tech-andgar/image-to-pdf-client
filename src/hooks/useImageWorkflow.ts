@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import type { CompressionPreset } from '../types/image';
 import { useImageCompression } from './compression/useImageCompression';
 import { usePdfExport } from './export/usePdfExport';
@@ -13,136 +13,291 @@ export function useImageWorkflow() {
   const modal = usePreviewModal();
   const selection = useImageSelection();
 
+  // ── Destructure every field used in the return so useMemo deps are
+  //    primitive values or stable function refs, not whole sub-hook objects.
+  const {
+    uploadedImages,
+    isDragOver,
+    isProcessing,
+    allowDuplicates,
+    setAllowDuplicates,
+    uploadError,
+    clearUploadError,
+    reorderImages,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop: uploadHandleDrop,
+    handleFileSelect: uploadHandleFileSelect,
+    removeImage,
+    clearAllImages: uploadClearAllImages,
+    updateImages,
+  } = upload;
+
+  const {
+    compressImages,
+    resetCompression,
+    resetCompressionState,
+    changePreset,
+    isPresetCached,
+    originalImages,
+    currentPreset,
+    isCompressing,
+    compressionError,
+    clearError: clearCompressionError,
+    compressionProgress,
+    formattedStats,
+    hasSignificantSavings,
+  } = compression;
+
+  const { previewModal, openPreviewModal, closePreviewModal, setPreviewImage } =
+    modal;
+  const { isOpen: modalIsOpen, currentIndex: modalCurrentIndex } = previewModal;
+
+  const {
+    isGenerating,
+    isSharing,
+    isLoadingLibrary,
+    exportError,
+    clearExportError,
+    shareResult,
+    clearShareResult,
+    filename,
+    setFilename,
+    previewFilename,
+    lastPdfSize,
+    exportToPDF: doExport,
+    shareToPDF: doShare,
+  } = export_;
+
+  const {
+    syncWithImages,
+    getSelected,
+    toggle,
+    selectAll: selSelectAll,
+    selectNone,
+    selectedIds,
+  } = selection;
+
   // Keep selection in sync when images are removed
   useEffect(() => {
-    selection.syncWithImages(upload.uploadedImages);
-  }, [upload.uploadedImages, selection]);
+    syncWithImages(uploadedImages);
+  }, [uploadedImages, syncWithImages]);
 
   const handleCompress = useCallback(async () => {
-    const compressed = await compression.compressImages(upload.uploadedImages);
-    upload.updateImages(compressed);
-  }, [compression, upload]);
+    const compressed = await compressImages(uploadedImages);
+    updateImages(compressed);
+  }, [compressImages, uploadedImages, updateImages]);
 
   const handlePresetChange = useCallback(
     async (preset: CompressionPreset) => {
-      const originals = compression.originalImages ?? upload.uploadedImages;
-      compression.changePreset(preset);
-      compression.resetCompressionState();
-      upload.updateImages(originals);
-      if (compression.isPresetCached(originals, preset)) {
-        const compressed = await compression.compressImages(originals, preset);
-        upload.updateImages(compressed);
+      const originals = originalImages ?? uploadedImages;
+      changePreset(preset);
+      resetCompressionState();
+      updateImages(originals);
+      if (isPresetCached(originals, preset)) {
+        const compressed = await compressImages(originals, preset);
+        updateImages(compressed);
       }
     },
-    [compression, upload],
+    [
+      originalImages,
+      uploadedImages,
+      changePreset,
+      resetCompressionState,
+      updateImages,
+      isPresetCached,
+      compressImages,
+    ],
   );
 
   const handleDrop = useCallback(
     (files: FileList) => {
-      upload.handleDrop(files);
-      compression.resetCompression();
+      uploadHandleDrop(files);
+      resetCompression();
     },
-    [upload, compression],
+    [uploadHandleDrop, resetCompression],
   );
 
   const handleFileSelect = useCallback(
     (files: FileList | null) => {
-      upload.handleFileSelect(files);
-      compression.resetCompression();
+      uploadHandleFileSelect(files);
+      resetCompression();
     },
-    [upload, compression],
+    [uploadHandleFileSelect, resetCompression],
   );
 
   const handleRemoveImage = useCallback(
     (id: string) => {
-      upload.removeImage(id);
-      compression.resetCompression();
+      removeImage(id);
+      resetCompression();
     },
-    [upload, compression],
+    [removeImage, resetCompression],
   );
 
   const clearAllImages = useCallback(() => {
-    upload.clearAllImages();
-    compression.resetCompression();
-  }, [upload, compression]);
+    uploadClearAllImages();
+    resetCompression();
+  }, [uploadClearAllImages, resetCompression]);
 
-  const selectedImages = selection.getSelected(upload.uploadedImages);
+  const selectedImages = useMemo(
+    () => getSelected(uploadedImages),
+    [getSelected, uploadedImages],
+  );
+
+  const selectAll = useCallback(
+    () => selSelectAll(uploadedImages),
+    [selSelectAll, uploadedImages],
+  );
 
   const exportToPDF = useCallback(
-    () => export_.exportToPDF(selectedImages, compression.currentPreset),
-    [export_, selectedImages, compression.currentPreset],
+    () => doExport(selectedImages, currentPreset),
+    [doExport, selectedImages, currentPreset],
   );
 
   const shareToPDF = useCallback(
-    () => export_.shareToPDF(selectedImages, compression.currentPreset),
-    [export_, selectedImages, compression.currentPreset],
+    () => doShare(selectedImages, currentPreset),
+    [doShare, selectedImages, currentPreset],
   );
 
-  const allPdfSourced =
-    upload.uploadedImages.length > 0 &&
-    upload.uploadedImages.every((img) => !!img.pdfSource);
+  const allPdfSourced = useMemo(
+    () =>
+      uploadedImages.length > 0 &&
+      uploadedImages.every((img) => !!img.pdfSource),
+    [uploadedImages],
+  );
 
-  return {
-    upload: {
-      images: upload.uploadedImages,
-      isDragOver: upload.isDragOver,
-      isProcessing: upload.isProcessing,
-      allowDuplicates: upload.allowDuplicates,
-      setAllowDuplicates: upload.setAllowDuplicates,
-      uploadError: upload.uploadError,
-      clearUploadError: upload.clearUploadError,
-      reorderImages: upload.reorderImages,
-      handleDragOver: upload.handleDragOver,
-      handleDragLeave: upload.handleDragLeave,
+  const currentPresetCached = useMemo(
+    () => isPresetCached(uploadedImages, currentPreset),
+    [isPresetCached, uploadedImages, currentPreset],
+  );
+
+  // Stable modal object: only rebuild when modal state primitives change
+  const previewModalStable = useMemo(
+    () => ({ isOpen: modalIsOpen, currentIndex: modalCurrentIndex }),
+    [modalIsOpen, modalCurrentIndex],
+  );
+
+  // Each slice is memoized independently — only the changed slice gets a new
+  // object reference, so only the matching context fires, and only its
+  // consumers re-render.
+  const uploadSlice = useMemo(
+    () => ({
+      images: uploadedImages,
+      isDragOver,
+      isProcessing,
+      allowDuplicates,
+      setAllowDuplicates,
+      uploadError,
+      clearUploadError,
+      reorderImages,
+      handleDragOver,
+      handleDragLeave,
       handleDrop,
       handleFileSelect,
       handleRemoveImage,
       clearAllImages,
-    },
-    selection: {
-      selectedIds: selection.selectedIds,
-      selectedImages,
-      toggle: selection.toggle,
-      selectAll: () => selection.selectAll(upload.uploadedImages),
-      selectNone: selection.selectNone,
-    },
-    preview: {
-      modal: modal.previewModal,
-      open: modal.openPreviewModal,
-      close: modal.closePreviewModal,
-      setImage: modal.setPreviewImage,
-    },
-    compression: {
-      isCompressing: compression.isCompressing,
-      error: compression.compressionError,
-      clearError: compression.clearError,
-      currentPreset: compression.currentPreset,
-      progress: compression.compressionProgress,
-      formattedStats: compression.formattedStats,
-      hasSignificantSavings: compression.hasSignificantSavings,
-      currentPresetCached: compression.isPresetCached(
-        upload.uploadedImages,
-        compression.currentPreset,
-      ),
+    }),
+    [
+      uploadedImages,
+      isDragOver,
+      isProcessing,
+      allowDuplicates,
+      setAllowDuplicates,
+      uploadError,
+      clearUploadError,
+      reorderImages,
+      handleDragOver,
+      handleDragLeave,
+      handleDrop,
+      handleFileSelect,
+      handleRemoveImage,
+      clearAllImages,
+    ],
+  );
+
+  const selectionSlice = useMemo(
+    () => ({ selectedIds, selectedImages, toggle, selectAll, selectNone }),
+    [selectedIds, selectedImages, toggle, selectAll, selectNone],
+  );
+
+  const previewSlice = useMemo(
+    () => ({
+      modal: previewModalStable,
+      open: openPreviewModal,
+      close: closePreviewModal,
+      setImage: setPreviewImage,
+    }),
+    [previewModalStable, openPreviewModal, closePreviewModal, setPreviewImage],
+  );
+
+  const compressionSlice = useMemo(
+    () => ({
+      isCompressing,
+      error: compressionError,
+      clearError: clearCompressionError,
+      currentPreset,
+      progress: compressionProgress,
+      formattedStats,
+      hasSignificantSavings,
+      currentPresetCached,
       allPdfSourced,
       handleCompress,
       handlePresetChange,
-    },
-    export: {
-      isGenerating: export_.isGenerating,
-      isLoadingLibrary: export_.isLoadingLibrary,
-      isSharing: export_.isSharing,
-      error: export_.exportError,
-      clearError: export_.clearExportError,
-      shareResult: export_.shareResult,
-      clearShareResult: export_.clearShareResult,
-      filename: export_.filename,
-      setFilename: export_.setFilename,
-      previewFilename: export_.previewFilename,
-      lastPdfSize: export_.lastPdfSize,
+    }),
+    [
+      isCompressing,
+      compressionError,
+      clearCompressionError,
+      currentPreset,
+      compressionProgress,
+      formattedStats,
+      hasSignificantSavings,
+      currentPresetCached,
+      allPdfSourced,
+      handleCompress,
+      handlePresetChange,
+    ],
+  );
+
+  const exportSlice = useMemo(
+    () => ({
+      isGenerating,
+      isLoadingLibrary,
+      isSharing,
+      error: exportError,
+      clearError: clearExportError,
+      shareResult,
+      clearShareResult,
+      filename,
+      setFilename,
+      previewFilename,
+      lastPdfSize,
       exportToPDF,
       shareToPDF,
-    },
+    }),
+    [
+      isGenerating,
+      isLoadingLibrary,
+      isSharing,
+      exportError,
+      clearExportError,
+      shareResult,
+      clearShareResult,
+      filename,
+      setFilename,
+      previewFilename,
+      lastPdfSize,
+      exportToPDF,
+      shareToPDF,
+    ],
+  );
+
+  return {
+    upload: uploadSlice,
+    selection: selectionSlice,
+    preview: previewSlice,
+    compression: compressionSlice,
+    export: exportSlice,
   };
 }
 
