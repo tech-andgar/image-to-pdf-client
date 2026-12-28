@@ -133,18 +133,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        globIgnores: [
-          'wasm/**',
-          'iccs/**',
-          'cmaps/**',
-          'standard_fonts/**',
-          // mupdf is only needed for encrypted PDFs — exclude from precache;
-          // CacheFirst runtime rule caches it on first encrypted-PDF open.
-          'assets/mupdf-*.js',
-          // streams-polyfill only loads on Safari lacking async iteration;
-          // most users never fetch it, so skip precache.
-          'assets/streams-polyfill-*.js',
-        ],
+        globIgnores: ['wasm/**', 'iccs/**', 'cmaps/**', 'standard_fonts/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB
         // Optimize cache strategies for better performance
         runtimeCaching: [
