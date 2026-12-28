@@ -1,8 +1,8 @@
 import { DndContext } from '@dnd-kit/core';
 import { SortableContext, rectSortingStrategy } from '@dnd-kit/sortable';
 import { useDragDrop } from '../hooks/useDragDrop';
-import { SortableImageItem } from './SortableImageItem';
 import type { ImageFile } from '../types/image';
+import { SortableImageItem } from './SortableImageItem';
 
 interface ImagePreviewGridProps {
   uploadedImages: ImageFile[];
