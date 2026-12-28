@@ -133,7 +133,17 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        globIgnores: ['wasm/**', 'iccs/**', 'cmaps/**', 'standard_fonts/**'],
+        globIgnores: [
+          'wasm/**',
+          'iccs/**',
+          'cmaps/**',
+          'standard_fonts/**',
+          // Large lazy chunks — runtimeCaching (CacheFirst) handles these on first use,
+          // so excluding them from precache cuts initial SW install by ~900 KB.
+          'assets/pdf-*.js',
+          'assets/mupdf-*.js',
+          'assets/streams-polyfill-*.js',
+        ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB
         // Optimize cache strategies for better performance
         runtimeCaching: [
@@ -213,7 +223,9 @@ export default defineConfig({
         // mupdf imports node:fs / module for its Node.js path; it uses WASM in
         // the browser so these externalisations are harmless.
         if (
-          warning.message?.includes('has been externalized for browser compatibility') &&
+          warning.message?.includes(
+            'has been externalized for browser compatibility',
+          ) &&
           warning.message?.includes('mupdf')
         ) {
           return;
