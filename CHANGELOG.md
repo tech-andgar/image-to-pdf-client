@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.9] - 2026-12-27
+
+### Performance
+
+- Removed `canvas-utils` from initial `modulepreload` — extracted `formatFileSize` to `src/lib/format.ts`, made `canvas-utils` and `pdf-compressor` imports dynamic in `compression.ts` and `generator.ts`
+- Lazy-loaded `CompressionControls`, `ExportSection`, `ImagePreviewModal`, and `PrivacyModal` — only load after first image upload or user interaction
+- Lazy-loaded `ImageUploader` from `App.tsx` — defers entire `WorkflowContext` (~9.5 kB gzip) off the critical path
+- Extracted `ErrorFallback` as a lazy component — restores full design-system `Button` usage in crash UI while keeping `tailwind-utils` out of initial bundle
+- Net ~26 kB gzip removed from initial parse
+
+## [0.5.8] - 2026-12-27
+
+### Performance
+
+- Removed `canvas-utils`, `CompressionControls`, and `ExportSection` from initial eager load via dynamic imports and `React.lazy`
+
+## [0.5.7] - 2026-12-27
+
+### Performance
+
+- Replaced static `arrayMove` import with dynamic import to defer dnd-kit chunk — skipped entirely on cold start
+- Removed `@dnd-kit` manual chunk so Rolldown excludes it from `modulepreload` automatically
+
 ## [0.5.6] - 2026-12-27
 
 ### Performance
