@@ -77,7 +77,7 @@ export default defineConfig({
       process.env.GITHUB_PAGES ? '/image-to-pdf-client-public/' : '/',
     ),
     htmlAppMetaPlugin(),
-    react(),
+    react({ compiler: true }),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: {

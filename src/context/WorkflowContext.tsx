@@ -14,9 +14,9 @@ interface WorkflowProviderProps {
 export function WorkflowProvider({ children }: WorkflowProviderProps) {
   const workflow = useImageWorkflow();
   return (
-    <WorkflowContext.Provider value={workflow}>
+    <WorkflowContext value={workflow}>
       {children}
-    </WorkflowContext.Provider>
+    </WorkflowContext>
   );
 }
 
