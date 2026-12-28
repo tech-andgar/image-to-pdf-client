@@ -8,9 +8,9 @@
     "postinstall": "node --experimental-strip-types scripts/copy-pdfjs-assets.ts",
     "dev": "vite",
     "build": "vite build",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --fix",
-    "format": "biome format . --write",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "prepare": "husky"
@@ -35,7 +35,6 @@
     "web-streams-polyfill": "4.5.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
