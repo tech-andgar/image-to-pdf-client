@@ -15,29 +15,68 @@ export function useImageWorkflow() {
 
   // ── Destructure every field used in the return so useMemo deps are
   //    primitive values or stable function refs, not whole sub-hook objects.
-  const { uploadedImages, isDragOver, isProcessing, allowDuplicates,
-    setAllowDuplicates, uploadError, clearUploadError, reorderImages,
-    handleDragOver, handleDragLeave,
-    handleDrop: uploadHandleDrop, handleFileSelect: uploadHandleFileSelect,
-    removeImage, clearAllImages: uploadClearAllImages, updateImages,
+  const {
+    uploadedImages,
+    isDragOver,
+    isProcessing,
+    allowDuplicates,
+    setAllowDuplicates,
+    uploadError,
+    clearUploadError,
+    reorderImages,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop: uploadHandleDrop,
+    handleFileSelect: uploadHandleFileSelect,
+    removeImage,
+    clearAllImages: uploadClearAllImages,
+    updateImages,
   } = upload;
 
-  const { compressImages, resetCompression, resetCompressionState, changePreset,
-    isPresetCached, originalImages, currentPreset,
-    isCompressing, compressionError, clearError: clearCompressionError,
-    compressionProgress, formattedStats, hasSignificantSavings,
+  const {
+    compressImages,
+    resetCompression,
+    resetCompressionState,
+    changePreset,
+    isPresetCached,
+    originalImages,
+    currentPreset,
+    isCompressing,
+    compressionError,
+    clearError: clearCompressionError,
+    compressionProgress,
+    formattedStats,
+    hasSignificantSavings,
   } = compression;
 
-  const { previewModal, openPreviewModal, closePreviewModal, setPreviewImage } = modal;
+  const { previewModal, openPreviewModal, closePreviewModal, setPreviewImage } =
+    modal;
   const { isOpen: modalIsOpen, currentIndex: modalCurrentIndex } = previewModal;
 
-  const { isGenerating, isSharing, isLoadingLibrary, exportError,
-    clearExportError, shareResult, clearShareResult, filename,
-    setFilename, previewFilename, lastPdfSize,
-    exportToPDF: doExport, shareToPDF: doShare,
+  const {
+    isGenerating,
+    isSharing,
+    isLoadingLibrary,
+    exportError,
+    clearExportError,
+    shareResult,
+    clearShareResult,
+    filename,
+    setFilename,
+    previewFilename,
+    lastPdfSize,
+    exportToPDF: doExport,
+    shareToPDF: doShare,
   } = export_;
 
-  const { syncWithImages, getSelected, toggle, selectAll: selSelectAll, selectNone, selectedIds } = selection;
+  const {
+    syncWithImages,
+    getSelected,
+    toggle,
+    selectAll: selSelectAll,
+    selectNone,
+    selectedIds,
+  } = selection;
 
   // Keep selection in sync when images are removed
   useEffect(() => {
@@ -60,22 +99,38 @@ export function useImageWorkflow() {
         updateImages(compressed);
       }
     },
-    [originalImages, uploadedImages, changePreset, resetCompressionState,
-      updateImages, isPresetCached, compressImages],
+    [
+      originalImages,
+      uploadedImages,
+      changePreset,
+      resetCompressionState,
+      updateImages,
+      isPresetCached,
+      compressImages,
+    ],
   );
 
   const handleDrop = useCallback(
-    (files: FileList) => { uploadHandleDrop(files); resetCompression(); },
+    (files: FileList) => {
+      uploadHandleDrop(files);
+      resetCompression();
+    },
     [uploadHandleDrop, resetCompression],
   );
 
   const handleFileSelect = useCallback(
-    (files: FileList | null) => { uploadHandleFileSelect(files); resetCompression(); },
+    (files: FileList | null) => {
+      uploadHandleFileSelect(files);
+      resetCompression();
+    },
     [uploadHandleFileSelect, resetCompression],
   );
 
   const handleRemoveImage = useCallback(
-    (id: string) => { removeImage(id); resetCompression(); },
+    (id: string) => {
+      removeImage(id);
+      resetCompression();
+    },
     [removeImage, resetCompression],
   );
 
@@ -105,7 +160,9 @@ export function useImageWorkflow() {
   );
 
   const allPdfSourced = useMemo(
-    () => uploadedImages.length > 0 && uploadedImages.every((img) => !!img.pdfSource),
+    () =>
+      uploadedImages.length > 0 &&
+      uploadedImages.every((img) => !!img.pdfSource),
     [uploadedImages],
   );
 
@@ -182,21 +239,57 @@ export function useImageWorkflow() {
     }),
     [
       // upload
-      uploadedImages, isDragOver, isProcessing, allowDuplicates, setAllowDuplicates,
-      uploadError, clearUploadError, reorderImages, handleDragOver, handleDragLeave,
-      handleDrop, handleFileSelect, handleRemoveImage, clearAllImages,
+      uploadedImages,
+      isDragOver,
+      isProcessing,
+      allowDuplicates,
+      setAllowDuplicates,
+      uploadError,
+      clearUploadError,
+      reorderImages,
+      handleDragOver,
+      handleDragLeave,
+      handleDrop,
+      handleFileSelect,
+      handleRemoveImage,
+      clearAllImages,
       // selection
-      selectedIds, selectedImages, toggle, selectAll, selectNone,
+      selectedIds,
+      selectedImages,
+      toggle,
+      selectAll,
+      selectNone,
       // preview
-      previewModalStable, openPreviewModal, closePreviewModal, setPreviewImage,
+      previewModalStable,
+      openPreviewModal,
+      closePreviewModal,
+      setPreviewImage,
       // compression
-      isCompressing, compressionError, clearCompressionError, currentPreset,
-      compressionProgress, formattedStats, hasSignificantSavings,
-      currentPresetCached, allPdfSourced, handleCompress, handlePresetChange,
+      isCompressing,
+      compressionError,
+      clearCompressionError,
+      currentPreset,
+      compressionProgress,
+      formattedStats,
+      hasSignificantSavings,
+      currentPresetCached,
+      allPdfSourced,
+      handleCompress,
+      handlePresetChange,
       // export
-      isGenerating, isLoadingLibrary, isSharing, exportError, clearExportError,
-      shareResult, clearShareResult, filename, setFilename, previewFilename,
-      lastPdfSize, exportToPDF, shareToPDF,
+      isGenerating,
+      isLoadingLibrary,
+      isSharing,
+      exportError,
+      clearExportError,
+      shareResult,
+      clearShareResult,
+      filename,
+      setFilename,
+      previewFilename,
+      lastPdfSize,
+      exportToPDF,
+      shareToPDF,
     ],
   );
 }

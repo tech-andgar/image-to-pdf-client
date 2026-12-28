@@ -92,7 +92,8 @@ const ImageUploaderContent = memo(function ImageUploaderContent() {
     [handleDrop],
   );
   const onFileSelect = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => handleFileSelect(e.target.files),
+    (e: React.ChangeEvent<HTMLInputElement>) =>
+      handleFileSelect(e.target.files),
     [handleFileSelect],
   );
 
