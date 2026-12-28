@@ -7,16 +7,14 @@ import type { ImageFile } from '../../types/image';
 
 interface SortableImageItemProps {
   image: ImageFile;
-  index: number;
   isSelected: boolean;
   onToggleSelect: (id: string) => void;
   onRemoveImage: (imageId: string) => void;
-  onPreviewImage: (imageIndex: number) => void;
+  onPreviewImage: (imageId: string) => void;
 }
 
 export const SortableImageItem = memo(function SortableImageItem({
   image,
-  index,
   isSelected,
   onToggleSelect,
   onRemoveImage,
@@ -29,7 +27,7 @@ export const SortableImageItem = memo(function SortableImageItem({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: image.id, data: { index } });
+  } = useSortable({ id: image.id });
 
   const style = { transform: CSS.Transform.toString(transform), transition };
 
@@ -109,7 +107,7 @@ export const SortableImageItem = memo(function SortableImageItem({
         <button
           type="button"
           className="w-full h-full p-0 border-0 bg-transparent cursor-pointer block"
-          onClick={() => onPreviewImage(index)}
+          onClick={() => onPreviewImage(image.id)}
           onMouseDown={(e) => {
             if (!e.currentTarget.contains(e.target as Node)) return;
           }}
