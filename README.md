@@ -16,12 +16,14 @@
 ## ✨ **Features Implemented** ✅
 
 ### Phase 1: Project Setup & Modern Stack
+
 - ✅ **React 19.2.0** with TypeScript 5.6.3
 - ✅ **Vite 8.2.1** development server & build optimization
 - ✅ **shadcn/ui** + Tailwind CSS 4.3.3 for responsive design
 - ✅ **PWA support** with Vite PWA plugin for offline functionality
 
 ### Phase 2: Clean Architecture & File Management
+
 - ✅ **Clean Architecture**: Separated layers (Types, Services, Hooks, UI)
 - ✅ **Multi-format support**: JPEG, PNG, BMP, GIF with 10MB file validation
 - ✅ **File processing**: Client-side validation, preview generation, and cleanup
@@ -29,6 +31,7 @@
 - ✅ **Responsive design**: Mobile-first approach with shadcn/ui components
 
 ### Phase 3: Advanced Image Management & Drag & Drop
+
 - ✅ **Drag & Drop Reordering**: Full desktop & mobile touch support
 - ✅ **@dnd-kit integration**: Professional drag & drop with accessibility
 - ✅ **Preview Modal**: Full-screen image viewing with keyboard navigation
@@ -36,6 +39,7 @@
 - ✅ **Performance**: Optimized build (307KB) with code splitting
 
 ### Phase 4: Complete PDF Generation Pipeline
+
 - ✅ **pdf-lib v1.17.1**: Full client-side PDF creation
 - ✅ **Multi-page support**: Images converted to PDF pages in drag-drop order
 - ✅ **A4 sizing**: Intelligent aspect ratio scaling and centering
@@ -43,6 +47,7 @@
 - ✅ **Memory efficient**: Proper cleanup and blob management
 
 ### Phase 5: Intelligent Image Compression & Optimization
+
 - ✅ **Canvas API compression**: 4 configurable quality presets
 - ✅ **Real-time statistics**: Before/after file sizes with savings percentages
 - ✅ **Accordion UI**: Collapsible compression controls (user-friendly)
@@ -51,6 +56,7 @@
 - ✅ **File size reduction**: Significant PDF size optimization
 
 ### Phase 6: PDF Sharing & Cross-Platform Integration
+
 - ✅ **Web Share API**: Native file sharing in supported browsers
 - ✅ **Intelligent fallbacks**: Clipboard URL copy when native sharing unavailable
 - ✅ **Cross-browser compatibility**: Chrome, Firefox, Safari, Edge support
@@ -59,6 +65,7 @@
 - ✅ **Share UI**: Dedicated button alongside download option
 
 ### Phase 7: Professional PWA Icon Redesign
+
 - ✅ **Complete SVG icon set**: 6 sizes (48px to 512px) optimized for all displays
 - ✅ **Semantic design**: Camera + document + "PDF" badge representing core functionality
 - ✅ **Modern gradients**: Professional purple theme (#4F46E5 to #7C3AED)
@@ -66,6 +73,7 @@
 - ✅ **Universal legibility**: Crisp rendering at all screen densities
 
 ### Phase 8: PDF Sharing Optimization & Central Logger Service
+
 - ✅ **PDF Sharing Optimization**: Fixed Blob/File construction for universal app compatibility
 - ✅ **Enhanced Compatibility**: Native ArrayBuffer construction from Uint8Array bytes
 - ✅ **Smart Fallback System**: File sharing → URL sharing → clipboard with intelligent detection
@@ -78,6 +86,7 @@
 - ✅ **Development Debug Info**: <Activity /> icon-only debug in development mode
 
 ### Phase 9: PDF Library Lazy Loading & Performance Optimization
+
 - ✅ **Lazy Loading Implementation**: pdf-lib (423.82 kB) loads only when convert button is clicked
 - ✅ **Dynamic Import**: `await import("pdf-lib")` for on-demand loading
 - ✅ **Loading State Management**: `isLoadingLibrary` state with UI feedback
@@ -92,18 +101,21 @@
 ## ✨ **Enhanced User Experience Features**
 
 ### 🔗 **Advanced Sharing Capabilities**
+
 - **Native Sharing**: Direct file sharing via Web Share API (mobile/desktop)
 - **Smart Fallbacks**: URL clipboard copy when native sharing unavailable
 - **Cross-Platform**: Works in PWA, web browsers, and integrated systems
 - **Visual Feedback**: Success/error states with clear Spanish messaging
 
 ### 🎨 **Accessibility & Usability Improvements**
+
 - **Semantic Icons**: Trash2, RotateCcw, Share2 for intuitive action recognition
 - **WCAG 2.1 AA**: Enhanced contrast ratios ≥4.5:1 across entire color palette
 - **Tooltips**: Helpful hints on interactive elements (drag handles, etc.)
 - **Visual Hierarchy**: Consistent color coding (blue=actions, green=success)
 
 ### 📱 **Professional PWA Experience**
+
 - **Modern Icon Design**: Purpose-built for image-to-PDF conversion workflow
 - **Complete Manifest**: Full Spanish localization and detailed app metadata
 - **Theme Integration**: Icon colors match app theme for brand consistency
@@ -114,6 +126,7 @@
 ## 🚀 **Getting Started**
 
 ### Prerequisites
+
 - Node.js 18+
 - pnpm (recommended) or npm/yarn
 
@@ -232,20 +245,20 @@ pnpm run format   # Format code with Biome
 
 ### **Consent Architecture**
 
-| User Choice | What Happens |
-|-------------|-------------|
-| **"Solo anónimos"** | GA receives events with `analytics_storage: denied` — cookieless pings, modeled/aggregated data, no user identification |
-| **"Aceptar cookies"** | GA receives events with `analytics_storage: granted` — full tracking, sessions, user-level data |
+| User Choice           | What Happens                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **"Solo anónimos"**   | GA receives events with `analytics_storage: denied` — cookieless pings, modeled/aggregated data, no user identification |
+| **"Aceptar cookies"** | GA receives events with `analytics_storage: granted` — full tracking, sessions, user-level data                         |
 
 ### **Data Classification**
 
-| Data Type | Consent Required | Provider | Purpose |
-|-----------|-----------------|----------|---------|
-| Errors/crashes | No (essential) | Sentry, Datadog, GA | App stability |
-| Performance timings | No (essential) | Datadog, GA | Latency monitoring |
-| Funnel steps | Yes (analytics) | GA, Mixpanel | Conversion analysis |
-| Feature adoption | Yes (analytics) | GA, Amplitude | Product decisions |
-| Session replay | Yes (analytics) | FullStory, Hotjar | UX debugging |
+| Data Type           | Consent Required | Provider            | Purpose             |
+| ------------------- | ---------------- | ------------------- | ------------------- |
+| Errors/crashes      | No (essential)   | Sentry, Datadog, GA | App stability       |
+| Performance timings | No (essential)   | Datadog, GA         | Latency monitoring  |
+| Funnel steps        | Yes (analytics)  | GA, Mixpanel        | Conversion analysis |
+| Feature adoption    | Yes (analytics)  | GA, Amplitude       | Product decisions   |
+| Session replay      | Yes (analytics)  | FullStory, Hotjar   | UX debugging        |
 
 ### **Multi-Provider System**
 
@@ -274,12 +287,14 @@ analytics.init(); // Only activates providers whose SDK is loaded
 ## 🔧 **Technical Implementation**
 
 ### **Frontend Stack**
+
 - **React 19.2.0**: Latest React with concurrent features
 - **TypeScript 5.6.3**: Full type coverage with strict mode
 - **Vite 8.2.1**: Lightning-fast dev server and optimized builds
 - **shadcn/ui + Tailwind**: Modern, accessible UI components
 
 ### **Key Libraries**
+
 - **@dnd-kit v6.17.0**: Professional drag & drop with touch support
 - **pdf-lib v1.17.1**: Client-side PDF creation and XObject manipulation
 - **pdfjs-dist v6**: PDF import — renders pages and extracts metadata
@@ -289,6 +304,7 @@ analytics.init(); // Only activates providers whose SDK is loaded
 - **Biome v2.5.7**: Fast linting and code formatting
 
 ### **Quality Assurance**
+
 - **Biome linting**: Automated code quality with 0 errors/warnings
 - **TypeScript strict**: Comprehensive type checking
 - **Pre-commit hooks**: Husky + Biome for consistent code quality
@@ -348,7 +364,7 @@ analytics.init(); // Only activates providers whose SDK is loaded
 
 ### **Complete User Workflow**
 
-1. **📤 Upload Images**: Drag and drop images or click to browse files *(supports JPEG, PNG, BMP, GIF up to 10MB each)*
+1. **📤 Upload Images**: Drag and drop images or click to browse files _(supports JPEG, PNG, BMP, GIF up to 10MB each)_
 
 2. **🔄 Reorder Pages**: Drag images by their grip handles to reorder PDF page sequence
 
@@ -382,6 +398,7 @@ This application is **production-ready** with enterprise-grade quality standards
 This application uses **@qwik.dev/partytown@^0.11.2** to run Google Analytics in a web worker, ensuring GA tracking doesn't impact your app's performance, loading speed, or Core Web Vitals.
 
 **🔥 Key Enhancements:**
+
 - **@qwik.dev/partytown@^0.11.2** integrated for third-party script isolation
 - **Zero main-thread blocking** - all GA scripts run in web worker
 - **Dramatically improved Core Web Vitals** using Partytown worker isolation
@@ -393,19 +410,21 @@ This application uses **@qwik.dev/partytown@^0.11.2** to run Google Analytics in
 ```javascript
 // Zero performance impact - all GA operations in web worker
 gtag('config', 'G-XXXXXXXXXX', {
-  anonymize_ip: true,              // ✅ IP anonymization active
-  allow_google_signals: false,     // ✅ No cross-site tracking
+  anonymize_ip: true, // ✅ IP anonymization active
+  allow_google_signals: false, // ✅ No cross-site tracking
   allow_ad_personalization_signals: false, // ✅ No ad personalization
 });
 ```
 
 ### **Monitored Metrics (Zero Performance Cost)**
+
 - 📸 **User interactions**: File uploads, image reordering, modal views
 - ⚡ **Performance metrics**: PDF generation time, file compression ratios
 - 🐛 **Error tracking**: Application errors with full context
 - 📊 **Usage patterns**: Feature adoption and user flows
 
 ### **Enterprise-Grade Benefits**
+
 - ✅ **Core Web Vitals**: Improved Lighthouse scores through worker isolation
 - ✅ **Load Performance**: No third-party scripts blocking main thread
 - ✅ **Privacy Enhanced**: Complete isolation of external tracking scripts
@@ -429,6 +448,7 @@ gtag('config', 'G-XXXXXXXXXX', {
 ```
 
 **Results:**
+
 - 📈 **Performance**: Complete third-party script isolation
 - 🚀 **Core Web Vitals**: Significant scoring improvements
 - 🔒 **Privacy**: Enhanced security through worker separation
@@ -461,13 +481,21 @@ The application implements **SOLID design principles** for long-term maintainabi
 #### **🎯 SOLID Principles Implemented**
 
 **1. Single Responsibility Principle (SRP)**
+
 ```typescript
-class PdfGenerator { /* Only generates PDFs */ }
-class PdfDownloader { /* Only handles downloads */ }
-class PdfSharer { /* Only manages sharing */ }
+class PdfGenerator {
+  /* Only generates PDFs */
+}
+class PdfDownloader {
+  /* Only handles downloads */
+}
+class PdfSharer {
+  /* Only manages sharing */
+}
 ```
 
 **2. Dependency Inversion Principle (DIP)**
+
 ```typescript
 export class PdfSharer {
   constructor(private shareService: IUniversalShareService) {
@@ -477,6 +505,7 @@ export class PdfSharer {
 ```
 
 **3. Interface Segregation Principle (ISP)**
+
 ```typescript
 interface IFileShareService {
   shareFile(data: ShareFileData): Promise<ShareResult>;
@@ -487,6 +516,7 @@ interface IUrlShareService {
 ```
 
 **4. Open/Closed Principle (OCP)**
+
 ```typescript
 // Extend without modifying: New share services
 class NewShareService implements IFileShareService {
@@ -507,18 +537,21 @@ class NewShareService implements IFileShareService {
 ### **Fortified Security Architecture**
 
 **Zero-Server Processing Guarantee:**
+
 - ✅ **100% Client-Side**: All sensitive operations happen locally
 - ✅ **No External APIs**: User data never leaves device
 - ✅ **No Network Calls**: Files processed entirely in browser isolation
 - ✅ **Secure Defaults**: Comprehensive input validation
 
 **Advanced Privacy Controls:**
+
 - 🔐 **File Isolation**: Images processed in browser memory only
 - 🗑️ **Auto Cleanup**: Blob URLs and temp files cleaned automatically
 - 🚫 **No Telemetry**: No default data collection or tracking
 - ➕ **Optional GA**: Analytics requires manual configuration only
 
 **TypeScript Security:**
+
 - ⚡ **Strict Types**: No `any` types, full type coverage enforced
 - 🛡️ **Safe Assertions**: Type guards prevent runtime errors
 - 🎯 **Interface Contracts**: All interactions defined and validated
@@ -526,17 +559,20 @@ class NewShareService implements IFileShareService {
 ### **Accessibility Excellence** ✅ PHASE 15 WCAG 2.1 AA+ COMPLETE
 
 **Color Contrast Optimization:**
+
 - 🎨 **Enhanced Ratios**: All text meets ≥4.5:1 contrast requirements
 - 🌗 **Dark Mode Compatibility**: Perfect contrast in both themes
 - ⚡ **Color Blind Friendly**: Comprehensive accessibility palette
 
 **Semantic HTML & Navigation:**
+
 - 🔖 **Proper Headings**: Sequential h1-h2-h3 structure
 - ⌨️ **Keyboard Access**: All features accessible via keyboard
 - 📢 **Screen Readers**: ARIA labels and semantic markup everywhere
 - 🎯 **Focus Management**: Clear visual focus indicators
 
 **Interactive Element Improvements:**
+
 - 🎮 **Semantic Icons**: Replaced generic icons with context-aware ones
 - 💡 **Tooltips**: Helpful hints on complex interactions
 - 🔄 **Loading States**: Progressive feedback during all operations
@@ -544,12 +580,14 @@ class NewShareService implements IFileShareService {
 ### **Advanced Error Handling** ✅ PHASE 16 ROBUST
 
 **Intelligent Error Recovery:**
+
 - 🔄 **File Validation**: Deep validation before PDF operations
 - 📋 **Fallback Messages**: Clear guidance for error recovery
 - 🛠️ **Graceful Degradation**: Features fail safely, app stays functional
 - 📝 **Context Logging**: Detailed error information for debugging
 
 **File Expiration Handling:**
+
 - ⏰ **Background Detection**: Files invalidate when app loses focus
 - 📱 **User Messaging**: Clear explanations of what happened
 - 🔄 **Recovery Steps**: Instructions to restart and reload
@@ -558,17 +596,20 @@ class NewShareService implements IFileShareService {
 ### **Performance Engineering** ✅ PHASE 17 LIGHTNING FAST
 
 **Bundle Optimization:**
+
 - 📦 **Lazy Loading**: PDF library loads on-demand (423KB deferred)
 - 🧩 **Code Splitting**: Intelligent chunk separation (8+ focused chunks)
 - 🚀 **Bundle Size**: Main app 46KB, PDF chunk isolated and lazy
 - ⚡ **Load Speed**: Faster initial page loads and interactions
 
 **Memory Management:**
+
 - 🧹 **Auto Cleanup**: Blob URLs and image previews cleanup
 - 💾 **Smart Caching**: Reuse valid resources, expire invalid ones
 - 🔄 **File Management**: Efficient memory usage across operations
 
 **Progressive Loading:**
+
 - ⚡ **On-Demand Imports**: Libraries load only when needed
 - 📊 **Progress Indicators**: Clear feedback during slow operations
 - 🔄 **Background Processing**: No blocking UI operations
@@ -576,12 +617,14 @@ class NewShareService implements IFileShareService {
 ### **Cross-Platform Compatibility** ✅ PHASE 18 UNIVERSAL
 
 **Desktop & Mobile Support:**
+
 - 💻 **Modern Browsers**: Chrome, Firefox, Safari, Edge fully supported
 - 📱 **Native Sharing**: Android sharing via Web Share API Level 2
 - 🔄 **Touch + Mouse**: Unified experience across input methods
 - 🎯 **PWA Ready**: Installable as native-like application
 
 **File System Safety:**
+
 - 🛡️ **Name Sanitization**: Automatic cleaning for Android compatibility
 - 📁 **Format Validation**: Multi-format support with error prevention
 - 🔒 **Security Checks**: Input validation prevents malicious uploads
@@ -602,12 +645,14 @@ class NewShareService implements IFileShareService {
 ## 🎯 **Project Architecture Evolution**
 
 ### **Technical Stack Excellence** ✨
+
 - **React 19.2.8** + **Vite 8.2.1**
 - **shadcn/ui** + **Tailwind CSS 4.3.3** + **DND Kit 6.3.1**
 - **PDF-lib 1.17.1** + **Biome 2.5.7**
 - **Flutter Integration** + **Android Emulation** + **Cross-Platform Testing**
 
 ### **Quality Assurance Framework** 🛡️
+
 - **Biome Linting**: Automated quality with 0 critical warnings
 - **TypeScript Strict**: Comprehensive type safety enforced
 - **Husky Pre-commit**: Automated testing and formatting gates
@@ -615,6 +660,7 @@ class NewShareService implements IFileShareService {
 - **Performance Monitoring**: Core Web Vitals optimization implemented
 
 ### **User Experience Innovations** 🎨
+
 - **Dark/Light Mode**: CSS `light-dark()` with 25+ variable integration
 - **Progressive Web App**: Complete offline functionality
 - **Touch Optimization**: Mobile-first with touch gesture support
@@ -622,6 +668,7 @@ class NewShareService implements IFileShareService {
 - **Performance First**: Lazy loading and worker thread isolation
 
 ### **Enterprise Features** 🏢
+
 - **SOLID Principles**: Professional architecture for long-term maintenance
 - **Error Recovery**: Intelligent handling with user-friendly messaging
 - **Security First**: Complete client-side processing, zero data transmission
@@ -633,6 +680,7 @@ class NewShareService implements IFileShareService {
 The project successfully completed all planned phases and is now ready for advanced extensions:
 
 ### **Phase 12+ Advanced Features (Optional)**
+
 - [ ] **Web Workers**: Move PDF generation to background processing
 - [ ] **WebP/AVIF**: Advanced image format conversion
 - [ ] **Batch Processing**: Handle 50+ images efficiently
@@ -667,6 +715,7 @@ The project successfully completed all planned phases and is now ready for advan
 6. Submit a pull request with clear description
 
 ### Code Quality Standards
+
 - **Linting**: All code must pass Biome checks
 - **TypeScript**: Strict mode compliance required
 - **Testing**: Maintain existing test coverage

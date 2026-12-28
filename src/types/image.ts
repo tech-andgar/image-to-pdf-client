@@ -15,11 +15,7 @@ export interface FileValidationResult {
 }
 
 export type AllowedImageTypes =
-  | 'image/jpeg'
-  | 'image/png'
-  | 'image/webp'
-  | 'image/bmp'
-  | 'image/gif';
+  'image/jpeg' | 'image/png' | 'image/webp' | 'image/bmp' | 'image/gif';
 
 export const ALLOWED_IMAGE_TYPES: AllowedImageTypes[] = [
   'image/jpeg',
