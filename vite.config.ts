@@ -228,9 +228,8 @@ export default defineConfig({
           if (id.includes('web-streams-polyfill')) {
             return 'streams-polyfill';
           }
-          // Dnd-kit libraries
           if (id.includes('@dnd-kit')) {
-            return 'dnd';
+            return undefined; // keep as separate dynamic chunk — only loads when images uploaded
           }
           // React core
           if (id.includes('react')) {
