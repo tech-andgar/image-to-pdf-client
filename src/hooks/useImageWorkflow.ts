@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import type { CompressionPreset } from '../types/image';
 import { useImageCompression } from './compression/useImageCompression';
 import { usePdfExport } from './export/usePdfExport';
@@ -13,78 +13,114 @@ export function useImageWorkflow() {
   const modal = usePreviewModal();
   const selection = useImageSelection();
 
+  const { syncWithImages } = selection;
+  const { uploadedImages } = upload;
+
   // Keep selection in sync when images are removed
   useEffect(() => {
-    selection.syncWithImages(upload.uploadedImages);
-  }, [upload.uploadedImages, selection]);
+    syncWithImages(uploadedImages);
+  }, [uploadedImages, syncWithImages]);
+
+  const {
+    compressImages,
+    resetCompression,
+    resetCompressionState,
+    changePreset,
+    isPresetCached,
+    originalImages,
+    currentPreset,
+  } = compression;
+  const {
+    updateImages,
+    handleDrop: uploadHandleDrop,
+    handleFileSelect: uploadHandleFileSelect,
+    removeImage,
+    clearAllImages: uploadClearAllImages,
+  } = upload;
+  const { exportToPDF: doExport, shareToPDF: doShare } = export_;
+  const { getSelected, toggle, selectAll: selSelectAll, selectNone } = selection;
 
   const handleCompress = useCallback(async () => {
-    const compressed = await compression.compressImages(upload.uploadedImages);
-    upload.updateImages(compressed);
-  }, [compression, upload]);
+    const compressed = await compressImages(uploadedImages);
+    updateImages(compressed);
+  }, [compressImages, uploadedImages, updateImages]);
 
   const handlePresetChange = useCallback(
     async (preset: CompressionPreset) => {
-      const originals = compression.originalImages ?? upload.uploadedImages;
-      compression.changePreset(preset);
-      compression.resetCompressionState();
-      upload.updateImages(originals);
-      if (compression.isPresetCached(originals, preset)) {
-        const compressed = await compression.compressImages(originals, preset);
-        upload.updateImages(compressed);
+      const originals = originalImages ?? uploadedImages;
+      changePreset(preset);
+      resetCompressionState();
+      updateImages(originals);
+      if (isPresetCached(originals, preset)) {
+        const compressed = await compressImages(originals, preset);
+        updateImages(compressed);
       }
     },
-    [compression, upload],
+    [originalImages, uploadedImages, changePreset, resetCompressionState, updateImages, isPresetCached, compressImages],
   );
 
   const handleDrop = useCallback(
     (files: FileList) => {
-      upload.handleDrop(files);
-      compression.resetCompression();
+      uploadHandleDrop(files);
+      resetCompression();
     },
-    [upload, compression],
+    [uploadHandleDrop, resetCompression],
   );
 
   const handleFileSelect = useCallback(
     (files: FileList | null) => {
-      upload.handleFileSelect(files);
-      compression.resetCompression();
+      uploadHandleFileSelect(files);
+      resetCompression();
     },
-    [upload, compression],
+    [uploadHandleFileSelect, resetCompression],
   );
 
   const handleRemoveImage = useCallback(
     (id: string) => {
-      upload.removeImage(id);
-      compression.resetCompression();
+      removeImage(id);
+      resetCompression();
     },
-    [upload, compression],
+    [removeImage, resetCompression],
   );
 
   const clearAllImages = useCallback(() => {
-    upload.clearAllImages();
-    compression.resetCompression();
-  }, [upload, compression]);
+    uploadClearAllImages();
+    resetCompression();
+  }, [uploadClearAllImages, resetCompression]);
 
-  const selectedImages = selection.getSelected(upload.uploadedImages);
+  const selectedImages = useMemo(
+    () => getSelected(uploadedImages),
+    [getSelected, uploadedImages],
+  );
+
+  const selectAll = useCallback(
+    () => selSelectAll(uploadedImages),
+    [selSelectAll, uploadedImages],
+  );
 
   const exportToPDF = useCallback(
-    () => export_.exportToPDF(selectedImages, compression.currentPreset),
-    [export_, selectedImages, compression.currentPreset],
+    () => doExport(selectedImages, currentPreset),
+    [doExport, selectedImages, currentPreset],
   );
 
   const shareToPDF = useCallback(
-    () => export_.shareToPDF(selectedImages, compression.currentPreset),
-    [export_, selectedImages, compression.currentPreset],
+    () => doShare(selectedImages, currentPreset),
+    [doShare, selectedImages, currentPreset],
   );
 
-  const allPdfSourced =
-    upload.uploadedImages.length > 0 &&
-    upload.uploadedImages.every((img) => !!img.pdfSource);
+  const allPdfSourced = useMemo(
+    () => uploadedImages.length > 0 && uploadedImages.every((img) => !!img.pdfSource),
+    [uploadedImages],
+  );
 
-  return {
+  const currentPresetCached = useMemo(
+    () => isPresetCached(uploadedImages, currentPreset),
+    [isPresetCached, uploadedImages, currentPreset],
+  );
+
+  return useMemo(() => ({
     upload: {
-      images: upload.uploadedImages,
+      images: uploadedImages,
       isDragOver: upload.isDragOver,
       isProcessing: upload.isProcessing,
       allowDuplicates: upload.allowDuplicates,
@@ -102,9 +138,9 @@ export function useImageWorkflow() {
     selection: {
       selectedIds: selection.selectedIds,
       selectedImages,
-      toggle: selection.toggle,
-      selectAll: () => selection.selectAll(upload.uploadedImages),
-      selectNone: selection.selectNone,
+      toggle,
+      selectAll,
+      selectNone,
     },
     preview: {
       modal: modal.previewModal,
@@ -116,14 +152,11 @@ export function useImageWorkflow() {
       isCompressing: compression.isCompressing,
       error: compression.compressionError,
       clearError: compression.clearError,
-      currentPreset: compression.currentPreset,
+      currentPreset,
       progress: compression.compressionProgress,
       formattedStats: compression.formattedStats,
       hasSignificantSavings: compression.hasSignificantSavings,
-      currentPresetCached: compression.isPresetCached(
-        upload.uploadedImages,
-        compression.currentPreset,
-      ),
+      currentPresetCached,
       allPdfSourced,
       handleCompress,
       handlePresetChange,
@@ -143,7 +176,12 @@ export function useImageWorkflow() {
       exportToPDF,
       shareToPDF,
     },
-  };
+  }), [
+    uploadedImages, upload, handleDrop, handleFileSelect, handleRemoveImage, clearAllImages,
+    selection.selectedIds, selectedImages, toggle, selectAll, selectNone,
+    modal, compression, currentPreset, currentPresetCached, allPdfSourced, handleCompress, handlePresetChange,
+    export_, exportToPDF, shareToPDF,
+  ]);
 }
 
 export type WorkflowState = ReturnType<typeof useImageWorkflow>;
