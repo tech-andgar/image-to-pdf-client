@@ -6,17 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ### Performance
 
-- Removed `canvas-utils` from initial `modulepreload` — extracted `formatFileSize` to `src/lib/format.ts`, made `canvas-utils` and `pdf-compressor` imports dynamic in `compression.ts` and `generator.ts`
-- Lazy-loaded `CompressionControls`, `ExportSection`, `ImagePreviewModal`, and `PrivacyModal` — only load after first image upload or user interaction
-- Lazy-loaded `ImageUploader` from `App.tsx` — defers entire `WorkflowContext` (~9.5 kB gzip) off the critical path
+- Lazy-loaded `ImageUploader` from `App.tsx` — defers entire `WorkflowContext` (~9.5 kB gzip) and all workflow hooks off the critical path
+- Lazy-loaded `ImagePreviewModal` and `PrivacyModal` — only load on first interaction
 - Extracted `ErrorFallback` as a lazy component — restores full design-system `Button` usage in crash UI while keeping `tailwind-utils` out of initial bundle
-- Net ~26 kB gzip removed from initial parse
 
 ## [0.5.8] - 2026-12-27
 
 ### Performance
 
-- Removed `canvas-utils`, `CompressionControls`, and `ExportSection` from initial eager load via dynamic imports and `React.lazy`
+- Removed `canvas-utils` from initial `modulepreload` — extracted `formatFileSize` to `src/lib/format.ts`, made `canvas-utils` and `pdf-compressor` imports dynamic in `compression.ts` and `generator.ts`
+- Lazy-loaded `CompressionControls` and `ExportSection` via `React.lazy` — only load after first image is uploaded
 
 ## [0.5.7] - 2026-12-27
 
